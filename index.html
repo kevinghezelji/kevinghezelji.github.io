@@ -192,7 +192,7 @@ a{color:var(--acc)}a.plain,.brand,.nav a,.card,.back,.next a{color:var(--ink)}
       </a>
       <a class="prow" href="#perigee-gee">
         <div class="pic cover"><img src="assets/perigee-pad.webp" alt="Perigee-gee on the launch rail at Launch Canada 2026" loading="lazy"></div>
-        <div class="prow-txt"><div class="tags"><span class="tag">2025–26</span><span class="tag">1st overall, Launch Canada 2026</span></div><h3>Perigee-gee</h3><p>Our 2025–26 rocket, which won 1st overall at Launch Canada 2026. I designed the nosecone avionics bay and both bulkheads, and ran their FEA.</p><span class="more">View project ›</span></div>
+        <div class="prow-txt"><div class="tags"><span class="tag">2025–26</span><span class="tag">1st overall, Launch Canada 2026</span></div><h3>Perigee-gee</h3><p>Our 2025–26 rocket, which won 1st overall at Launch Canada 2026. I designed the motor bulkhead and ran its FEA, redesigned the avionics bulkhead, and made the preliminary design for the nosecone avionics bay.</p><span class="more">View project ›</span></div>
       </a>
     </div>
   </div>
@@ -249,7 +249,7 @@ a{color:var(--acc)}a.plain,.brand,.nav a,.card,.back,.next a{color:var(--ink)}
     <div class="xp-row"><div class="when">Aug 2026 – Nov 2026</div><div><h3>Body Tube &amp; Internal Structures Project Manager</h3><p class="org">uORocketry, Ottawa</p>
       <ul><li>Managed over 15 new members producing the team's first student-made composite components</li><li>Researched composite manufacturing methods, including roll wrapping and vacuum infusion, and wrote the team's production procedures</li></ul></div></div>
     <div class="xp-row"><div class="when">Jan 2026 – Aug 2026</div><div><h3>Airframe General Member</h3><p class="org">uORocketry, Ottawa</p>
-      <ul><li>Redesigned Perigee-gee's nosecone avionics bay and designed its motor and avionics bulkheads in SolidWorks</li><li>Checked the bulkheads in SolidWorks FEA under a 1&nbsp;kN preload and a 0.8&nbsp;MPa deployment load, using p-adaptive convergence studies to separate real stresses from mesh singularities</li><li>Perigee-gee won 1st overall and 1st in the Restricted category at Launch Canada 2026, out of over 30 teams</li></ul></div></div>
+      <ul><li>Designed Perigee-gee's motor bulkhead from the ground up with sole ownership of the part, redesigned its avionics bulkhead, and made the preliminary design for its nosecone avionics bay</li><li>Ran SolidWorks FEA on the motor bulkhead under a combined 6.62&nbsp;kN preload and deployment load, using a p-adaptive convergence study to separate real stresses from mesh singularities, and redesigned the part from the results</li><li>Perigee-gee won 1st overall and 1st in the Restricted category at Launch Canada 2026, out of over 30 teams</li></ul></div></div>
     <div class="xp-row"><div class="when">Sep 2025 – May 2029</div><div><h3>BASc, Mechanical Engineering</h3><p class="org">University of Ottawa</p></div></div>
     <div class="xp-row"><div class="when">Certifications</div><div><h3>Certifications</h3>
       <ul><li>Certified SolidWorks Associate (CSWA), Dassault Systèmes · Credential ID C-BJ65Q2VRAC</li><li>Mill Training, CEED, University of Ottawa · Credential ID hF1Qj0j_KK99QBtL4PX0yQ</li><li>Lathe Training, CEED, University of Ottawa · Credential ID l8vYHjw42ULDJT_581PwXQ</li></ul></div></div>
@@ -452,7 +452,7 @@ footer .w{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;pad
     <div class="ptop">
       <div class="tags"><span class="tag">Rocketry</span><span class="tag">2025–26</span></div>
       <h1>Perigee-gee</h1>
-      <p class="lede">uORocketry's 2025–26 solid motor rocket, which won 1st overall and 1st in the Restricted category at Launch Canada 2026, reaching Mach 2.3 and an apogee of 34,801 ft. I designed its nosecone avionics bay and its bulkheads.</p>
+      <p class="lede">uORocketry's 2025–26 solid motor rocket, which won 1st overall and 1st in the Restricted category at Launch Canada 2026, reaching Mach 2.3 and an apogee of 34,801 ft. I designed its motor bulkhead, redesigned its avionics bulkhead, and made the preliminary design for its nosecone avionics bay.</p>
     </div>
     <style>
 .v3d{position:relative;background:var(--tile);border-radius:18px;overflow:hidden;aspect-ratio:4/3;width:100%}
@@ -495,7 +495,7 @@ footer .w{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;pad
 
     <section class="part stacked">
       <div class="txt"><h2>Nosecone avionics bay</h2>
-        <p>Redesigned the team's first student-designed nosecone so it could carry a <strong>Featherweight GPS</strong>, its antenna and a battery.</p>
+        <p>Made the preliminary design for a new nosecone avionics bay, reworking the team's first student-designed nosecone so it could carry a <strong>Featherweight GPS</strong>, its antenna and a battery.</p>
         <p>The tip base was shortened and the 1" threaded rod replaced with a 5" rod. A bulkhead at its end holds the rod bolt and a U-bolt for the parachute shock cords. Three fibreglass plates on a 3D-printed PLA exoskeleton each hold one GPS component.</p>
       </div>
       <div class="pair">
@@ -511,8 +511,8 @@ footer .w{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;pad
 
     <section class="part stacked">
       <div class="txt"><h2>Motor bulkhead</h2>
-        <p>Designed every iteration of the motor bulkhead, from first concept to the machined part. The outer walls run as long as the 3" airframe allows, to maximize bonding area with the body tube, and inner grooves cut weight while keeping strength for launch loads.</p>
-        <p>I checked it under a <strong>1 kN preload</strong> and a <strong>0.8 MPa deployment load</strong>. The lowest safety factor in the model was 2.13, at the bottom edge of the bulkhead. The convergence study below shows that peak is a singularity, so that 2.13 depends on the mesh and isn't a final number.</p>
+        <p>Designed the motor bulkhead from the ground up and had sole ownership of the part, from first concept through FEA and redesign to the machined part. The outer walls run as long as the 3" airframe allows, to maximize bonding area with the body tube, and inner grooves cut weight while keeping strength for launch loads.</p>
+        <p>I checked it under a combined <strong>6.62&nbsp;kN</strong> load from the eyebolt preload and the deployment pressure acting through the washer. The lowest safety factor in the model was 2.13, at the bottom edge of the bulkhead. The convergence study below shows that peak is a singularity, so that 2.13 depends on the mesh and isn't a final number.</p>
       </div>
       <div class="pair">
         <figure class="fig"><div class="v3d" data-models="motor-bulkhead,motor-bulkhead-early">
@@ -527,7 +527,7 @@ footer .w{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;pad
 
     <section class="part stacked">
       <div class="txt"><h2>Avionics bulkhead</h2>
-        <p>Designed the avionics bulkhead and analyzed it under the parachute deployment load case, holding a safety factor above 2.</p>
+        <p>Redesigned the avionics bulkhead, which closes off the flight avionics bay and carries the eyebolt for the recovery harness.</p>
       </div>
       <div class="pair">
         <figure class="fig"><div class="v3d" data-models="avionics-bulkhead">

@@ -6,7 +6,7 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { toCreasedNormals, mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 
-const BLUE = 0x0066cc;
+const BLUE = new THREE.Color((getComputedStyle(document.documentElement).getPropertyValue('--acc') || '').trim() || '#ff4b1f');
 let manifest;
 const cache = new Map();
 
@@ -57,7 +57,7 @@ class Viewer {
     const el = this.el;
     const canvas = el.querySelector('canvas');
     const renderer = this.renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
-    renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+    renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     const scene = this.scene = new THREE.Scene();
@@ -142,16 +142,21 @@ class Viewer {
     if (this.radius && !this.userMoved) this.frame();
     this.render();
   }
-  render() { if (this.renderer) { this.needs = true; } }
+  // Draw on demand: a frame is only scheduled when something changed or the model is still easing after a drag,
+  // and never while the viewer is off screen. An idle viewer costs nothing.
+  render() { if (!this.renderer) return; this.needs = true; this.kick(); }
+  kick() { if (!this.raf && this.visible !== false) this.raf = requestAnimationFrame(() => this.tick()); }
+  tick() {
+    this.raf = 0;
+    const moving = this.controls.update();
+    if (this.needs || moving) { this.renderer.render(this.scene, this.camera); this.needs = false; }
+    if (moving || this.dragging) this.kick();
+  }
   loop() {
-    const tick = () => {
-      this.raf = requestAnimationFrame(tick);
-      if (!this.el.offsetParent) return; // hidden page
-      const moving = this.controls.update();
-      if (this.needs || moving) { this.renderer.render(this.scene, this.camera); this.needs = false; }
-    };
-    tick();
-    this.controls.addEventListener('start', () => { this.userMoved = true; this.el.classList.add('touched'); });
+    this.controls.addEventListener('start', () => { this.userMoved = true; this.dragging = true; this.el.classList.add('touched'); this.kick(); });
+    this.controls.addEventListener('end', () => { this.dragging = false; this.kick(); });
+    new IntersectionObserver(es => { this.visible = es[0].isIntersecting; if (this.visible) this.kick(); }).observe(this.el);
+    this.tick();
   }
 }
 

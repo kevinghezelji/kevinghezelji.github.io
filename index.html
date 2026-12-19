@@ -7,6 +7,17 @@
 <meta name="claude:search" content="A one-page engineering portfolio for a mechanical engineering student and rocketry team lead, in four chapters: design, simulation, programming and competitions. Visitors scroll through CAD parts with interactive 3D models, FEA and CFD results, code viewers and competition photos. White page with big condensed type and cobalt and sky-blue accents. Also a personal website, résumé site or project showcase.">
 <meta name="description" content="Kevin Ghezelji, mechanical engineering student at the University of Ottawa and Airframe Lead at uORocketry. Design, simulation, programming and competition work on one page.">
 <meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="https://kevinghezelji.com/">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kevinghezelji.com/">
+<meta property="og:title" content="Kevin Ghezelji · Mechanical Engineering">
+<meta property="og:description" content="Mechanical engineering student at uOttawa and Airframe Lead at uORocketry, looking for a Summer 2027 internship or co-op.">
+<meta property="og:image" content="https://kevinghezelji.com/assets/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Portrait of Kevin Ghezelji, mechanical engineering student">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="assets/fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -71,7 +82,7 @@ s{text-decoration-color:var(--acc);text-decoration-thickness:2px}
 .hero{min-height:min(100svh,980px);padding-top:76px;display:grid;grid-template-rows:auto 1fr auto;gap:clamp(12px,2.6svh,40px)}
 @media(min-width:821px) and (max-height:800px){.hero .bin span:nth-child(3){display:none}.hero-foot{padding-top:16px;padding-bottom:14px}.cta{margin-top:14px}}
 .hero-main{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,.55fr);gap:clamp(20px,4vw,64px);align-items:end}
-.hero h1{font:400 clamp(72px,min(17.5vw,24svh),320px)/.86 var(--d);color:var(--navy)}[data-contrast=dark] .hero h1{color:var(--ink)}.hero h1{text-transform:uppercase;letter-spacing:-.005em}
+.hero h1{font:400 clamp(72px,min(17.5vw,24svh),308px)/.86 var(--d);color:var(--navy)}[data-contrast=dark] .hero h1{color:var(--ink)}.hero h1{text-transform:uppercase;letter-spacing:-.005em}
 .hero h1 .ln{display:block;overflow:hidden}
 .hero h1 .ln span{display:inline-block}
 .hero h1 .ln:nth-child(2) span{background:linear-gradient(100deg,var(--acc) 10%,var(--acc2) 90%);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.02em}
@@ -120,7 +131,7 @@ s{text-decoration-color:var(--acc);text-decoration-thickness:2px}
 .spread{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);min-height:min(92svh,860px);border-block:1px solid var(--line)}
 .spread .plate{position:relative;overflow:hidden;background:var(--bg2)}
 .spread .plate img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.spread .plate img.contain{object-fit:contain;padding:8%;background:var(--paper)}
+.spread .plate img.contain{object-fit:contain;padding:calc(var(--k,14)*var(--kv,1vw)*.86 + 44px) 6% 60px;background:var(--paper)}
 .spread .plate .bin{position:absolute;inset:0;padding:18px;opacity:.5;color:#cfc4ba;line-height:1.5}
 .spread .plate h2{position:absolute;left:clamp(14px,2vw,28px);top:clamp(14px,2vw,28px);font:400 calc(var(--k,14) * 1vw)/.82 var(--d);text-transform:uppercase;color:#fff;letter-spacing:-.01em;z-index:2;text-shadow:0 2px 30px rgba(0,0,0,.35)}
 .spread .plate::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,31,77,.72) 0%,transparent 40%,transparent 66%,rgba(11,31,77,.7) 100%);pointer-events:none;z-index:1}
@@ -137,7 +148,7 @@ s{text-decoration-color:var(--acc);text-decoration-thickness:2px}
 .toc a{display:flex;justify-content:space-between;gap:14px;padding:12px 0;border-bottom:1px solid var(--line);text-decoration:none;font-size:17px;font-weight:600}
 .toc a span:last-child{font:400 12px var(--m);color:var(--dim);letter-spacing:.08em;white-space:nowrap}
 .toc a:hover{color:var(--acc)}
-@media(max-width:900px){.spread{grid-template-columns:1fr;min-height:0}.spread .plate{aspect-ratio:4/5}.spread .plate h2{font-size:calc(var(--k,14) * 1.8vw)}}
+@media(max-width:900px){.spread{grid-template-columns:1fr;min-height:0}.spread .plate{aspect-ratio:4/5}.spread .plate h2{font-size:calc(var(--k,14) * 1.8vw)}.spread .plate{--kv:1.8vw}}
 
 /* ---- entries ---- */
 .entry{display:grid;grid-template-columns:minmax(0,.5fr) minmax(0,1.5fr);gap:clamp(20px,3vw,56px);padding-block:clamp(40px,4.5vw,72px);border-bottom:2px solid var(--line)}
@@ -169,7 +180,7 @@ s{text-decoration-color:var(--acc);text-decoration-thickness:2px}
 .figs.three{grid-template-columns:repeat(3,minmax(0,1fr))}
 @media(max-width:700px){.figs.two,.figs.three{grid-template-columns:1fr}}
 .fig{margin:0}
-.fig .frame{position:relative;background:var(--paper);aspect-ratio:4/3;overflow:hidden;display:grid;place-items:center}
+.fig .frame{position:relative;background:var(--paper);aspect-ratio:4/3;overflow:hidden;display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);place-items:center}
 .fig .frame img{width:100%;height:100%;object-fit:contain;padding:clamp(8px,1.4vw,18px)}
 .fig .frame.photo{background:var(--bg2)}
 .fig .frame.photo img{object-fit:cover;padding:0}
@@ -262,11 +273,9 @@ s{text-decoration-color:var(--acc);text-decoration-thickness:2px}
 .contact .big{font:400 clamp(56px,11vw,210px)/.84 var(--d);text-transform:uppercase;text-decoration:none;display:block;word-break:break-word}
 
 .contact .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
-footer{border-top:1px solid var(--line);padding-block:20px}
-footer .w{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
 /* Short laptop screens (768–820px tall): tighten the chapter openers so each fits one screen. */
-@media (min-width:901px) and (max-height:900px){.spread .plate h2{font-size:calc(var(--k,14) * .85vw)}.spread .copy{gap:14px;padding-block:28px}.toc a{padding:8px 0;font-size:16px}.spread .kick{font-size:clamp(24px,2.2vw,38px)}}
+@media (min-width:901px) and (max-height:900px){.spread .plate{--kv:.85vw}.spread .plate h2{font-size:calc(var(--k,14) * .85vw)}.spread .copy{gap:14px;padding-block:28px}.toc a{padding:8px 0;font-size:16px}.spread .kick{font-size:clamp(24px,2.2vw,38px)}}
 /* Let the browser skip layout and painting for sections far off screen. */
 .entry,.spread,.sec,.index{content-visibility:auto;contain-intrinsic-size:auto 900px}
 .bin{position:relative;contain:layout paint}
@@ -320,9 +329,10 @@ footer .w{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       <div class="cta"><a class="pill solid" href="#index">See my work</a><a class="pill" href="assets/Kevin-Ghezelji-Resume.pdf" target="_blank" rel="noopener">Résumé</a><a class="pill" href="#contact">Contact</a></div>
     </div>
     <dl class="facts">
+      <div><dt>Looking for</dt><dd style="color:var(--acc);font-weight:600">A Summer 2027 internship or co-op</dd></div>
       <div><dt>Now</dt><dd>Airframe Lead and Chief Safety Officer at uORocketry</dd></div>
-      <div><dt>Leading</dt><dd>20 members working on the team's first composite airframe parts</dd></div>
-      <div><dt>Designing</dt><dd>The thrust plate and avionics bay structure for Ante Incendium, our next rocket</dd></div>
+      <div><dt>Leading</dt><dd>uORocketry's airframe division</dd></div>
+      <div><dt>Designing</dt><dd>The airframe and internal structures for Ante Incendium, our next rocket</dd></div>
     </dl>
   </div>
 </section>
@@ -333,7 +343,7 @@ footer .w{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   <ol class="idx">
     <li><a href="#design"><h3>Design</h3><p class="dim">Rocket bulkheads, a thrust plate, the avionics bay structure, a nosecone avionics bay, a filament winder, and two course projects.</p><span class="arr">→</span></a></li>
     <li><a href="#simulation"><h3>Simulation</h3><p class="dim">FEA on the rocket parts, nosecone CFD in ANSYS Fluent, and a RasAero II flight prediction.</p><span class="arr">→</span></a></li>
-    <li><a href="#programming"><h3>Programming</h3><p class="dim">An SIR epidemic model and a log analyzer in C, Arduino sun tracking and QMK keyboard firmware.</p><span class="arr">→</span></a></li>
+    <li><a href="#programming"><h3>Programming</h3><p class="dim">An SIR epidemic model and a log analyzer in C, and Arduino sun tracking.</p><span class="arr">→</span></a></li>
     <li><a href="#competitions"><h3>Competitions</h3><p class="dim">Launch Canada 2026 with uORocketry, and two uOttawa design days.</p><span class="arr">→</span></a></li>
   </ol>
 </section>
@@ -343,7 +353,7 @@ footer .w{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 <!-- ================= 01 DESIGN ================= -->
 <section class="chapter" id="design" aria-labelledby="h-design">
   <div class="spread">
-    <div class="plate paper"><img class="contain" src="assets/bulkhead-motor-final.webp" alt="" loading="lazy" decoding="async"><h2 id="h-design" data-split style="--k:13">Design</h2><p class="cap mono">Perigee-gee motor bulkhead, final design</p></div>
+    <div class="plate paper"><img class="contain" style="--k:13" src="assets/bulkhead-motor-final.webp" alt="" loading="lazy" decoding="async"><h2 id="h-design" data-split style="--k:13">Design</h2><p class="cap mono">Perigee-gee motor bulkhead, final design</p></div>
     <div class="copy">
       <p class="intro">CAD work for uORocketry and two course projects, modelled in SolidWorks and Onshape. You can drag the 3D models to turn them, and each rocket part links to its FEA in the Simulation section.</p>
       <ol class="toc">
@@ -439,7 +449,7 @@ footer .w{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
             <p class="v3d-hint"><span class="t-drag">Drag to rotate · Scroll to zoom</span><span class="t-tap">Tap to rotate</span></p>
             <div class="v3d-ui"><button type="button" data-act="model" data-model="ante-thrust-plate" data-cap="Thrust plate: the 98 mm motor bears on its inner lip" aria-pressed="true">Thrust plate</button><button type="button" data-act="model" data-model="ante-boattail" data-cap="Boat tail: tapers the 6.17 in airframe down to 4.5 in around the motor" aria-pressed="false">Boat tail</button></div>
           </div><figcaption data-cap>Thrust plate: the 98 mm motor bears on its inner lip</figcaption></figure>
-          <figure class="fig"><div class="frame tall"><img src="assets/ante-render-vertical.webp" alt="Render of Ante Incendium standing upright, with the boat tail and fins at the base" loading="lazy" decoding="async"></div><figcaption>The boat tail at the base, between the fins</figcaption></figure>
+          <figure class="fig"><div class="frame photo tall"><img src="assets/ante-boattail.webp" alt="CAD render of the base of Ante Incendium: the fins, with the boat tail tapering in at the bottom" loading="lazy" decoding="async"></div><figcaption>The boat tail, at the base of Ante Incendium</figcaption></figure>
         </div>
       </div>
     </article>
@@ -468,11 +478,11 @@ footer .w{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
         <div class="id"><span class="mono dim">uORocketry · In progress</span></div>
         <h3>Automated filament winder</h3>
         <p class="sum">A filament winding machine so uORocketry can make consistent composite body tubes, nosecones and pressure vessels in-house.</p>
-        <dl class="meta"><dt>Status</dt><dd>In design</dd><dt>Built from</dt><dd>3D-printed parts, aluminum extrusion, stepper motors</dd></dl>
+        <dl class="meta"><dt>Status</dt><dd>In design</dd><dt>Planned materials</dt><dd>3D-printed parts, aluminum extrusion, stepper motors</dd></dl>
       </div>
       <div class="body">
         <div class="txt">
-          <p>I independently researched and designed three of its subsystems:</p>
+          <p>The winder is still being researched and designed, and nothing has been built yet. I'm working on three of its subsystems:</p>
           <ul><li><strong>Gear reduction</strong> drops the stepper's speed and raises torque to turn the mandrel.</li><li><strong>Active tension controller</strong> holds fibre tension constant during a wind, so every layer is consistent.</li><li><strong>Delivery head drive</strong>: a pulley system translates the head along the mandrel to set the wind angle.</li></ul>
           <p>Alongside it I'm researching metal-lined composite overwrapped pressure vessels (COPVs) for a future liquid oxygen rocket, including tanks that carry structural load.</p>
         </div>
@@ -489,13 +499,13 @@ footer .w{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
         <h3>KeyCurve one-handed keyboard</h3>
         <p class="sum">A one-handed keyboard that keeps the full QWERTY layout and builds in a trackpad. Our team built it for $74.04 against a $100 budget.</p>
         <dl class="meta"><dt>Team</dt><dd>Student design team</dd><dt>Tools</dt><dd>SolidWorks, Inkscape</dd></dl>
-        <a class="xlink" href="#p-keycurve">See the wiring and firmware</a>
+        <a class="xlink" href="#p-keycurve">See the wiring</a>
       </div>
       <div class="body">
         <div class="txt"><p>All 83 keys sit on a <strong>30° fan</strong> that follows the sweep of a left hand, at the standard 19.05&nbsp;mm key spacing so muscle memory still works. It keeps the full key set, with F-keys, arrows, Home and End, and the trackpad sits at the end of the arc. The switches mount in a laser-cut MDF plate on a 3D-printed PLA case, printed in sections because it's larger than the printer bed.</p></div>
         <div class="figs two">
-          <figure class="fig"><div class="frame photo tall"><img src="assets/kc-typing.webp" alt="Someone typing on KeyCurve with one hand during a typing test" loading="lazy" decoding="async"></div><figcaption>One-handed typing test</figcaption></figure>
-          <figure class="fig"><div class="frame photo tall"><img src="assets/kc-tile.webp" alt="The KeyCurve keyboard on display" loading="lazy" decoding="async"></div><figcaption>The finished keyboard</figcaption></figure>
+          <figure class="fig"><div class="frame photo"><img src="assets/kc-typing.webp" alt="Someone typing on KeyCurve with one hand during a typing test" loading="lazy" decoding="async"></div><figcaption>One-handed typing test</figcaption></figure>
+          <figure class="fig"><div class="frame photo"><img src="assets/kc-cad.webp" alt="Exploded CAD view of KeyCurve: the top cover, the switch plate with its key cutouts, and the case with a trackpad opening" loading="lazy" decoding="async"></div><figcaption>CAD: top cover, switch plate and case</figcaption></figure>
         </div>
       </div>
     </article>
@@ -524,7 +534,7 @@ footer .w{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 <!-- ================= 02 SIMULATION ================= -->
 <section class="chapter" id="simulation" aria-labelledby="h-sim">
   <div class="spread">
-    <div class="plate paper"><img class="contain" src="assets/ante-mach-zoom.webp" alt="" loading="lazy" decoding="async"><h2 id="h-sim" data-split style="--k:8">Simulation</h2><p class="cap mono">Mach number around the Ante Incendium nosecone at Mach 1.46</p></div>
+    <div class="plate paper"><img class="contain" style="--k:8" src="assets/bulkhead-avionics-fea-large.webp" alt="" loading="lazy" decoding="async"><h2 id="h-sim" data-split style="--k:8">Simulation</h2><p class="cap mono">Stress in the Perigee-gee avionics bulkhead</p></div>
     <div class="copy">
       <p class="intro">FEA on the parts in the Design section, a supersonic CFD study of the nosecone, and the RasAero II flight prediction I used to set the CFD conditions. For each FEA study I checked whether the peak stress had converged before trusting it.</p>
       <ol class="toc">
@@ -646,14 +656,14 @@ footer .w{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 <!-- ================= 03 PROGRAMMING ================= -->
 <section class="chapter" id="programming" aria-labelledby="h-prog">
   <div class="spread">
-    <div class="plate"><h2 id="h-prog" data-split style="--k:7.4">Programming</h2><p class="cap mono">C, C++, Python, Arduino, QMK</p></div>
+    <div class="plate"><h2 id="h-prog" data-split style="--k:7.4">Programming</h2><p class="cap mono">C, C++, Python, Arduino</p></div>
     <div class="copy">
-      <p class="intro">Two programs I wrote in C, the Arduino code that runs the solar tracker, and the firmware setup for KeyCurve. Each code window opens on the main function, and you can switch to the full file.</p>
+      <p class="intro">Two programs I wrote in C, the Arduino code that runs the solar tracker, and KeyCurve's wiring. Each code window opens on the main function, and you can switch to the full file.</p>
       <ol class="toc">
         <li><a href="#p-sir"><span>Epidemiology model</span><span>C</span></a></li>
         <li><a href="#p-analyzer"><span>Log file analyzer</span><span>C</span></a></li>
         <li><a href="#p-solar"><span>Sun-tracking code</span><span>Arduino</span></a></li>
-        <li><a href="#p-keycurve"><span>Keyboard matrix and firmware</span><span>QMK</span></a></li>
+        <li><a href="#p-keycurve"><span>Keyboard wiring</span><span>KeyCurve</span></a></li>
       </ol>
     </div>
   </div>
@@ -2228,13 +2238,13 @@ void loop()
 
     <article class="entry" id="p-keycurve">
       <div class="side">
-        <div class="id"><span class="mono dim">QMK · Raspberry Pi Pico W</span></div>
-        <h3>Keyboard matrix and firmware</h3>
-        <p class="sum">I did KeyCurve's electronics: a hand-wired 83-key matrix, QMK firmware and the trackpad.</p>
+        <div class="id"><span class="mono dim">KeyCurve · Raspberry Pi Pico W</span></div>
+        <h3>Keyboard wiring</h3>
+        <p class="sum">I assisted with KeyCurve's electronics, a hand-wired 83-key matrix. It runs on QMK, an existing open-source keyboard firmware that we used.</p>
         <a class="xlink" href="#d-keycurve">See the design</a>
       </div>
       <div class="body">
-        <div class="txt"><p>The plan was a custom PCB, but that order was returned in shipping. So I <strong>hand-wired</strong> all 83 switches into a 6&nbsp;×&nbsp;16 row-and-column matrix, with a 1N4148 diode on every key so several keys can be pressed at once without ghosting. The matrix runs on 22&nbsp;AWG wire to a Raspberry Pi Pico W, and I configured QMK for that layout. The trackpad mounts upside down to fit the case, so I flipped its axes back in software.</p></div>
+        <div class="txt"><p>The plan was a custom PCB, but that order was returned in shipping. So all 83 switches were <strong>hand-wired</strong> into a 6&nbsp;×&nbsp;16 row-and-column matrix, with a 1N4148 diode on every key so several keys can be pressed at once without ghosting. The matrix runs on 22&nbsp;AWG wire to a Raspberry Pi Pico W. The trackpad mounts upside down to fit the case, so its axes are flipped back in software.</p></div>
         <figure class="fig"><div class="frame photo tall" style="max-width:560px"><img src="assets/kc-wiring.webp" alt="Underside of KeyCurve: hand-wired switch matrix with diodes, running to a Raspberry Pi Pico W" loading="lazy" decoding="async"></div><figcaption>The hand-wired matrix, running to the Pico W</figcaption></figure>
       </div>
     </article>
@@ -2315,7 +2325,7 @@ void loop()
   <div class="xp"><div class="mono dim">Sep 2025 – May 2029</div><div><h3>BASc, Mechanical Engineering · University of Ottawa</h3></div></div>
   <div class="xp"><div class="mono dim">Certifications</div><div><h3>Certifications</h3>
     <ul><li>Certified SolidWorks Associate (CSWA) · Credential ID C-BJ65Q2VRAC</li><li>Mill Training, CEED, University of Ottawa · Credential ID hF1Qj0j_KK99QBtL4PX0yQ</li><li>Lathe Training, CEED, University of Ottawa · Credential ID l8vYHjw42ULDJT_581PwXQ</li></ul></div></div>
-  <div class="skills" aria-label="Skills"><span>SolidWorks</span><span>SolidWorks Simulation (FEA)</span><span>GD&amp;T</span><span>Tolerance stackups</span><span>ANSYS Fluent (CFD)</span><span>RasAero II</span><span>OpenRocket</span><span>Onshape</span><span>Mill and lathe</span><span>C</span><span>C++</span><span>Python</span><span>Arduino</span><span>Raspberry Pi Pico</span><span>QMK</span></div>
+  <div class="skills" aria-label="Skills"><span>SolidWorks</span><span>SolidWorks Simulation (FEA)</span><span>GD&amp;T</span><span>Tolerance stackups</span><span>ANSYS Fluent (CFD)</span><span>RasAero II</span><span>OpenRocket</span><span>Onshape</span><span>Mill and lathe</span><span>C</span><span>C++</span><span>Python</span><span>Arduino</span><span>Raspberry Pi Pico</span></div>
 </section>
 
 <!-- ================= ABOUT ================= -->
@@ -2344,7 +2354,6 @@ void loop()
 </section>
 </main>
 
-<footer><div class="w mono dim"><span>© 2026 Kevin Ghezelji</span><span></span></div></footer>
 
 <script type="importmap">{"imports":{"three":"./assets/js/three/three.module.min.js","three/addons/":"./assets/js/three/addons/"}}</script>
 <script type="module" src="viewer.js"></script>
@@ -2367,6 +2376,29 @@ void loop()
   document.getElementById('menu-close').addEventListener('click', () => menu(false));
   sheet.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', () => menu(false)));
   addEventListener('keydown', e => { if (e.key === 'Escape') menu(false); });
+  // Links shared from the old site: send each retired id to the section that replaced it.
+  const moved = { 'work': 'index', 'perigee-gee': 'd-motor', 'ante-incendium': 'd-thrust', 'keycurve': 'd-keycurve', 'solar-module': 'd-solar', 'file-analyzer': 'p-analyzer', 'epidemiology': 'p-sir' };
+  const follow = () => { const to = moved[location.hash.slice(1)]; if (to) location.replace('#' + to); };
+  addEventListener('hashchange', follow); follow();
+  // Section links: sections get their real height as they come near the screen, which moves the target.
+  // Jump there and line it up again until it stays put. Any input from the visitor stops this.
+  let run = 0;
+  ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(n => addEventListener(n, () => run++, { passive: true }));
+  const settle = () => {
+    const target = document.getElementById(location.hash.slice(1)); if (!target) return;
+    const mine = ++run; let last = null, steady = 0, tries = 0;
+    const step = () => {
+      if (mine !== run) return;
+      target.scrollIntoView({ behavior: 'instant' });
+      const y = Math.round(target.getBoundingClientRect().top);
+      steady = y === last ? steady + 1 : 0; last = y;
+      if (steady < 8 && ++tries < 60) setTimeout(step, 50);
+    };
+    step();
+  };
+  addEventListener('load', settle);
+  addEventListener('hashchange', settle);
+  document.addEventListener('click', e => { if (e.target.closest('a[href^="#"]')) setTimeout(settle); });
   // Preview helper: ?theme=paper|blueprint|hazard|redline picks a colour scheme.
   const th = new URLSearchParams(location.search).get('theme'); if (th) root.dataset.theme = th;
 

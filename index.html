@@ -3,690 +3,439 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kevin Ghezelji · Mechanical Engineering</title>
-<meta name="claude:search" content="A one-page engineering portfolio for a mechanical engineering student and rocketry team lead, in four chapters: design, simulation, programming and competitions. Visitors scroll through CAD parts with interactive 3D models, FEA and CFD results, code viewers and competition photos. White page with big condensed type and cobalt and sky-blue accents. Also a personal website, résumé site or project showcase.">
+<title>Kevin Ghezelji, mechanical engineering student</title>
+<meta name="claude:search" content="A one-page engineering portfolio for a mechanical engineering student and rocketry team lead, in four chapters: design, simulation, programming and competitions. Visitors scroll through CAD parts with interactive 3D models, FEA and CFD results, code viewers and competition photos. Black first screen with a gold name, white pages, black chapter headers and gold accents, with line drawings that move under the pointer. Also a personal website, résumé site or project showcase.">
 <meta name="description" content="Kevin Ghezelji, mechanical engineering student at the University of Ottawa and Airframe Lead at uORocketry. Design, simulation, programming and competition work on one page.">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#0f0f10">
 <link rel="canonical" href="https://kevinghezelji.com/">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://kevinghezelji.com/">
-<meta property="og:title" content="Kevin Ghezelji · Mechanical Engineering">
+<meta property="og:title" content="Kevin Ghezelji, mechanical engineering student">
 <meta property="og:description" content="Mechanical engineering student at uOttawa and Airframe Lead at uORocketry, looking for a Summer 2027 internship or co-op.">
 <meta property="og:image" content="https://kevinghezelji.com/assets/share.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Portrait of Kevin Ghezelji, mechanical engineering student">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preload" href="assets/fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/familjen-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-/* VOICE: a printed engineering portfolio that moves. IDEA: one continuous scroll in four chapters
-   (Design, Simulation, Programming, Competitions), each opened like a magazine spread.
-   COLOUR: red-black ground, warm paper ink, one signal orange. A contrast switch flips to a paper print.
-   TYPE: Anton for display, Inter for reading, JetBrains Mono for labels, numbers and the binary rows. */
-@font-face{font-family:Anton;src:url(assets/fonts/anton.woff2) format("woff2");font-display:swap}
-@font-face{font-family:Inter;src:url(assets/fonts/inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
+/* Typeface: Familjen Grotesk (OFL). Line drawings run on hairline by Lucas Marques (MIT). Design guidance: unslop by Damir Sokolovsky (@heydamir, CC BY 4.0) and Hallmark (MIT). */
+/* Columns spread to both edges of the window, while type and pictures keep a normal size. */
+:root{
+--color-paper:#ffffff;--color-paper-2:#f6f4ef;--color-ink:#141210;--color-muted:#5e574a;--color-rule:#dfdacf;
+--color-accent:#84600f;--color-accent-ink:#ffffff;--color-accent-deep:#5f4407;--color-field:#0f0f10;--color-field-ink:#e3c583;--color-field-muted:#b9ad95;--color-field-rule:#3d382f;--color-gold:#d3b06a;--color-gold-light:#fff0cc;--color-veil:rgb(15 15 16/.88);
+--color-panel:#ffffff;--color-stage:#eeebe4;--color-stage-ink:#141210;--color-stage-muted:#5e574a;
+--code-key:#7a4f00;--code-str:#0f6b64;--code-num:#a33d00;--code-fn:#5b3a8c;--code-note:#6b6456;--code-type:#7a3b12;
+--acc:#c9962e;--bg:#0f0f10;
+--font-body:"Familjen Grotesk",Arial,sans-serif;--font-code:JBM,ui-monospace,Menlo,Consolas,monospace;
+--space-2xs:4px;--space-xs:8px;--space-sm:12px;--space-md:16px;--space-lg:24px;--space-xl:40px;
+--gutter:clamp(18px,2.4vw,56px);--gap:clamp(20px,2.2vw,44px);--section:clamp(36px,3vw,56px);--radius:6px;--tall:clamp(300px,54svh,560px);--dur:140ms;--ease:cubic-bezier(.22,1,.36,1)}
+.bar,.hero,.sheet,.contact{--color-paper:#0f0f10;--color-paper-2:#25231f;--color-ink:#f3eee3;--color-muted:#b9ad95;--color-rule:#3d382f;--color-accent:#d3b06a;--color-accent-ink:#0f0f10;--color-accent-deep:#e8cb8c;color:var(--color-ink)}
+:root[data-contrast=dark]{
+--color-paper:#0f0f10;--color-paper-2:#1d1b18;--color-ink:#f3eee3;--color-muted:#b9ad95;--color-rule:#3d382f;
+--color-accent:#d3b06a;--color-accent-ink:#0f0f10;--color-accent-deep:#e8cb8c;--color-field:#1d1b18;--color-field-rule:#4b4539;
+--code-key:#e3c583;--code-str:#7fd6c5;--code-num:#ffb27d;--code-fn:#cdb8f0;--code-note:#a79c86;--code-type:#f0b48a}
+@font-face{font-family:"Familjen Grotesk";src:url(assets/fonts/familjen-grotesk-latin-wght-normal.woff2) format("woff2");font-weight:400 700;font-display:swap}
 @font-face{font-family:JBM;src:url(assets/fonts/jbmono.woff2) format("woff2");font-display:swap}
-:root{--bg:#130707;--bg2:#1d0d0b;--ink:#f1ebe2;--dim:#a2958b;--line:rgba(241,235,226,.14);--acc:#ff4b1f;--paper:#f1ebe2;--paper-ink:#141010;
---d:Anton,Impact,"Arial Narrow Bold",sans-serif;--f:Inter,-apple-system,"Segoe UI",Arial,sans-serif;--m:JBM,ui-monospace,Menlo,Consolas,monospace;
---pad:clamp(18px,4vw,64px);--e:cubic-bezier(.16,1,.3,1)}
-/* Scheme: white paper with three blues (cobalt for actions, sky for highlights, navy for depth).
-   The Contrast button flips it to a navy night version with the same blues. */
-:root{--on-acc:#fff;--bg:#ffffff;--bg2:#f2f5fb;--ink:#0f172a;--dim:#5b6478;--line:rgba(15,23,42,.12);--acc:#2f5bff;--acc2:#0ea5e9;--navy:#0b1f4d;--paper:#f6f8fc;--tint:#eaf0ff}
-[data-contrast=dark]{--bg:#0b1324;--bg2:#121d36;--ink:#eef3ff;--dim:#9fb0d0;--line:rgba(238,243,255,.14);--acc:#5b82ff;--acc2:#38bdf8;--paper:#f6f8fc;--tint:#16244a}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:64px;background:var(--bg)}
-body{margin:0;background:var(--bg);color:var(--ink);font:450 clamp(16.5px,.3vw + 13.5px,19.5px)/1.6 var(--f);-webkit-font-smoothing:antialiased;overflow-x:clip;transition:background .5s,color .5s}
+html{scroll-behavior:smooth;scroll-padding-top:64px;background:var(--color-paper);-webkit-text-size-adjust:100%;overflow-x:clip;scrollbar-color:var(--color-muted) var(--color-paper)}
+body{margin:0;background:var(--color-paper);color:var(--color-ink);font:400 17px/1.5 var(--font-body);-webkit-font-smoothing:antialiased;overflow-x:clip;font-synthesis:none;text-wrap:pretty}
+@media(min-width:1700px){body{font-size:18px}}
 img,video{max-width:100%;display:block}
-a{color:inherit}
-p{margin:0}
-h1,h2,h3,h4{margin:0;font-weight:700}
-::selection{background:var(--acc);color:var(--on-acc)}
-:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
-.w{padding-inline:var(--pad);max-width:1640px;margin-inline:auto}
-.mono{font:500 12.5px/1.5 var(--m);letter-spacing:.1em;text-transform:uppercase}
-.dim{color:var(--dim)}
-.acc{color:var(--acc)}
-.spaced{font:500 13px var(--m);letter-spacing:.45em;text-transform:uppercase}
-s{text-decoration-color:var(--acc);text-decoration-thickness:2px}
+a{color:inherit;text-underline-offset:.18em;text-decoration-thickness:1px}
+p,h1,h2,h3{margin:0}
+h1,h2,h3{text-wrap:balance;font-weight:700;overflow-wrap:break-word;min-width:0}
+::selection{background:var(--color-gold);color:var(--color-stage-ink)}
+:focus-visible{outline:3px solid var(--color-accent);outline-offset:3px;border-radius:2px}
+.bar :focus-visible,.hero :focus-visible{outline-color:var(--color-ink)}
+button:disabled{opacity:.5;cursor:not-allowed}
+.w{padding-inline:var(--gutter)}
+.nb{white-space:nowrap}
 
-/* ---- top bar ---- */
-.bar{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:16px;height:56px;padding-inline:var(--pad);background:var(--bg);border-bottom:1px solid var(--line)}
-.bar .brand{font:400 22px/1 var(--d);letter-spacing:.02em;text-decoration:none}
-.bar nav{display:flex;gap:clamp(10px,2vw,28px);overflow-x:auto;scrollbar-width:none}
-.bar nav a{text-decoration:none;white-space:nowrap;color:var(--dim);transition:color .2s;padding-block:10px}
-.bar nav a b{color:var(--acc);font-weight:400;margin-right:6px}
-.bar nav a:hover,.bar nav a.on{color:var(--ink)}
-.bar .tools{display:flex;gap:10px;align-items:center}
-.pill{font:400 12px var(--m);letter-spacing:.1em;text-transform:uppercase;min-height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px;transition:border-color .2s,background .2s}
-.pill:hover{border-color:var(--ink)}
-.pill.solid{background:var(--acc);border-color:var(--acc);color:var(--on-acc);font-weight:600}
-.pill .dot{width:10px;height:10px;border-radius:50%;background:linear-gradient(90deg,var(--ink) 50%,transparent 50%);border:1px solid var(--ink)}
-.prog{position:fixed;left:0;top:56px;will-change:transform;height:3px;width:100%;background:linear-gradient(90deg,var(--navy),var(--acc),var(--acc2));transform-origin:0 50%;transform:scaleX(0);z-index:51}
+.bar{position:fixed;inset:0 0 auto;z-index:300;background:var(--color-paper);border-bottom:1px solid var(--color-rule)}
+.bar .in{display:flex;align-items:center;justify-content:space-between;gap:var(--space-md);height:56px;padding-inline:var(--gutter)}
+.bar .brand{font-weight:700;font-size:18px;line-height:1;text-decoration:none;padding-block:var(--space-sm)}
+.bar nav{display:flex;gap:clamp(12px,1.8vw,32px);align-self:stretch}
+.bar nav a{display:flex;align-items:center;font-size:16px;text-decoration:none;white-space:nowrap;color:var(--color-muted);transition:color var(--dur) var(--ease)}
+.bar nav a:hover,.bar nav a.on{color:var(--color-ink)}
+.bar nav a.on{box-shadow:inset 0 -3px var(--color-accent)}
+.tools{display:flex;gap:var(--space-xs);align-items:center}
+.btn{font:500 16px/1 var(--font-body);min-height:40px;padding-inline:var(--space-md);border-radius:var(--radius);border:1px solid var(--color-muted);background:transparent;color:var(--color-ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;white-space:nowrap;transition:background-color var(--dur) var(--ease),color var(--dur) var(--ease),border-color var(--dur) var(--ease)}
+.bar .btn{min-height:34px;padding-inline:var(--space-sm)}
+.btn:hover{background:var(--color-paper-2);border-color:var(--color-ink)}
+.btn:active{background:var(--color-rule)}
+.btn.solid{background:var(--color-accent);border-color:var(--color-accent);color:var(--color-accent-ink);font-weight:700}
+.btn.solid:hover,.btn.solid:active{background:var(--color-accent-deep);border-color:var(--color-accent-deep)}
+.btn.quiet{border-color:transparent}
 .menu-btn{display:none}
-@media(max-width:880px){.bar nav{display:none}.menu-btn{display:inline-flex}.bar .tools .pill:not(.solid):not(.menu-btn){display:none}}
-.sheet{position:fixed;inset:0;z-index:60;background:var(--bg);display:flex;flex-direction:column;padding:72px var(--pad) 28px;gap:6px;transform:translateY(-100%);transition:transform .5s var(--e);visibility:hidden}
-.sheet.open{transform:none;visibility:visible}
-.sheet a{font:400 clamp(44px,13vw,72px)/1 var(--d);text-transform:uppercase;text-decoration:none;padding:8px 0;border-bottom:2px solid var(--line);display:flex;justify-content:space-between;align-items:baseline}
-.sheet a span{font:500 13px var(--m);color:var(--acc)}
-.sheet .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto}
-.sheet .close{position:absolute;top:10px;right:var(--pad)}
-@media(max-width:600px){.bar{height:56px}.entry{padding-block:36px;gap:18px}.nums b{font-size:34px}.nums div{padding:12px 10px 12px 0}.v3d,.fig .frame{aspect-ratio:4/3.2}.cv-body{font-size:12px;max-height:420px}.hero h1{font-size:clamp(76px,24vw,140px)}.lede{font-size:19px}}
+@media(max-width:960px){.bar nav{display:none}.menu-btn{display:inline-flex}.bar #contrast{display:none}}
+.sheet{position:fixed;inset:0;z-index:400;background:var(--color-paper);display:flex;flex-direction:column;padding:72px var(--gutter) var(--space-xl);visibility:hidden;overflow:auto}
+.sheet.open{visibility:visible}
+.sheet>a{font-weight:700;font-size:26px;line-height:1.1;text-decoration:none;padding-block:var(--space-sm);border-bottom:1px solid var(--color-rule)}
+.sheet .row{display:flex;gap:var(--space-xs);flex-wrap:wrap;margin-top:var(--space-xl)}
+.sheet .close{position:absolute;top:6px;right:var(--gutter)}
 
-/* ---- binary rows (wodniack) ---- */
-.bin{font:400 clamp(10px,.9vw,13px)/1.35 var(--m);color:var(--dim);white-space:nowrap;overflow:hidden;opacity:.55;letter-spacing:.2em;user-select:none}
-.bin span{display:block}
 
-/* ---- hero ---- */
-.hero{min-height:min(100svh,980px);padding-top:76px;display:grid;grid-template-rows:auto 1fr auto;gap:clamp(12px,2.6svh,40px)}
-@media(min-width:821px) and (max-height:800px){.hero .bin span:nth-child(3){display:none}.hero-foot{padding-top:16px;padding-bottom:14px}.cta{margin-top:14px}}
-.hero-main{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,.55fr);gap:clamp(20px,4vw,64px);align-items:end}
-.hero h1{font:400 clamp(72px,min(17.5vw,24svh),308px)/.86 var(--d);color:var(--navy)}[data-contrast=dark] .hero h1{color:var(--ink)}.hero h1{text-transform:uppercase;letter-spacing:-.005em}
-.hero h1 .ln{display:block;overflow:hidden}
-.hero h1 .ln span{display:inline-block}
-.hero h1 .ln:nth-child(2) span{background:linear-gradient(100deg,var(--acc) 10%,var(--acc2) 90%);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.02em}
-.hero figure{margin:0;position:relative;aspect-ratio:3/4;max-width:min(400px,44svh);justify-self:end;width:100%;overflow:hidden;background:var(--bg2)}
-.facts{display:grid;gap:0;margin:0}
-.facts div{display:grid;grid-template-columns:110px minmax(0,1fr);gap:16px;padding:11px 0;border-top:1px solid var(--line)}
+.hero{background:var(--color-paper);min-height:min(100svh,900px);padding-top:64px;display:grid;grid-template-rows:1fr auto;gap:var(--space-lg)}
+.hero-main{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--gap);align-items:end}
+.hero h1{font-size:clamp(56px,min(11.4vw,22svh),180px);line-height:1;margin:0 0 .04em -.05em;text-transform:uppercase;color:var(--color-gold)}
+.hero h1 span{display:block;margin-top:-.04em;white-space:nowrap}
+.hero figure{margin:0;aspect-ratio:3/4;width:min(400px,44svh)}
+.hero figure img{width:100%;height:100%;object-fit:cover;border-radius:var(--radius)}
+.hero-foot{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:var(--gap);align-items:start;border-top:1px solid var(--color-rule);padding-block:var(--space-md) var(--space-lg)}
+.lede{font-size:clamp(18px,1.4vw,22px);line-height:1.45;max-width:46ch;text-wrap:balance}
+.cta{display:flex;gap:var(--space-xs);flex-wrap:wrap;margin-top:var(--space-md)}
+.facts{margin:0}
+.facts div{display:grid;grid-template-columns:104px minmax(0,1fr);gap:var(--space-md);padding-block:6px;border-top:1px solid var(--color-rule)}
 .facts div:first-child{border-top:0;padding-top:0}
-.facts dt{font:500 12px/1.6 var(--m);letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
-.facts dd{margin:0;font-size:16px;line-height:1.45}
-@media(max-width:820px){.facts div{grid-template-columns:96px minmax(0,1fr)}}
-.hero figure img{width:100%;height:100%;object-fit:cover}
-.hero figure figcaption{position:absolute;left:10px;bottom:8px;color:#fff;mix-blend-mode:difference}
-.hero-foot{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,64px);align-items:start;padding-bottom:clamp(20px,3vw,36px);border-top:1px solid var(--line);padding-top:22px}
-.lede{font-size:clamp(19px,1.6vw,26px);line-height:1.4;max-width:34ch;font-weight:500}
-.lede strong{font-weight:600}
-.cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
-.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,2vw,28px)}
-.stat b{display:block;font:400 clamp(40px,min(5vw,8svh),88px)/.9 var(--d);letter-spacing:.005em;color:var(--navy)}[data-contrast=dark] .stat b{color:var(--acc2)}
-.stat span{display:block;margin-top:8px}
-@media(max-width:820px){.hero-main{grid-template-columns:1fr}.hero figure{justify-self:start;max-width:230px;order:-1}.hero-foot{grid-template-columns:1fr}.stats{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.facts dt{color:var(--color-muted)}.facts dd{margin:0}
+.facts .goal{font-weight:700;color:var(--color-accent)}
+@media(min-width:821px) and (max-height:800px){.hero-foot{padding-block:var(--space-sm)}.facts div{padding-block:var(--space-2xs)}}
+@media(max-width:820px){.hero-main{grid-template-columns:minmax(0,1fr)}.hero h1{font-size:min(19.6vw,120px)}.hero figure{width:min(56vw,230px);order:-1}.hero-foot{grid-template-columns:minmax(0,1fr)}}
 
-/* ---- chapter index (anime.js feature list) ---- */
-.index{padding-block:clamp(64px,9vw,140px)}
-.index-head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:26px}
-.index-head h2{font:400 clamp(40px,5vw,84px)/.9 var(--d);text-transform:uppercase}
-.idx{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
-.idx a{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.4fr) 40px;gap:20px;align-items:center;padding:clamp(16px,2.2vw,28px) 0;border-bottom:2px solid var(--line);text-decoration:none;position:relative;overflow:hidden}
-.idx a::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--acc),var(--acc2));transform:scaleY(0);transform-origin:50% 100%;transition:transform .5s var(--e);z-index:-1}
-.idx a:hover::before{transform:scaleY(1)}
-.idx a:hover,.idx a:hover .dim{color:var(--on-acc)}
-.idx .n{font:400 14px var(--m);color:var(--acc)}
-.idx a:hover .n{color:var(--on-acc)}
-.idx h3{font:400 clamp(40px,5.2vw,92px)/.9 var(--d);text-transform:uppercase}
-.idx p{font-size:clamp(15.5px,1.15vw,19px);font-weight:500}
-.idx .arr{font:400 28px var(--m);justify-self:end;transition:transform .4s var(--e)}
-.idx a:hover .arr{transform:translateX(6px)}
-@media(max-width:760px){.idx a{grid-template-columns:minmax(0,1fr) 24px;gap:8px 12px}.idx p{grid-column:1;grid-row:2}}
+.index{padding-block:var(--section)}
+.index h2{font-size:30px;line-height:1.2;margin-bottom:var(--space-md)}
+.idx{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--gap)}
+.idx a{display:block;height:100%;padding-block:var(--space-md);border-top:2px solid var(--color-ink);text-decoration:none;transition:color var(--dur) var(--ease)}
+.idx h3{font-size:22px;line-height:1.25;margin-bottom:var(--space-2xs)}
+.idx p{color:var(--color-muted)}
+.idx a:hover h3{color:var(--color-accent);text-decoration:underline}
+@media(max-width:960px){.idx{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.idx{grid-template-columns:minmax(0,1fr);gap:var(--space-xs)}}
 
-/* ---- dot field (anime.js grid) ---- */
-.dots{display:grid;grid-template-columns:repeat(var(--cols,32),1fr);gap:clamp(6px,1vw,14px);padding-block:clamp(36px,5vw,64px)}
-.dots i{display:block;aspect-ratio:1;border-radius:50%;background:var(--line);transform-origin:50% 50%}
-.dots i.hot{background:var(--acc)}.dots i.hot:nth-child(3n){background:var(--acc2)}.dots i.hot:nth-child(5n){background:var(--navy)}
+.band{background:var(--color-field);color:var(--color-field-ink)}
+.band .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr) minmax(0,.95fr);gap:var(--gap);padding-block:var(--space-lg);align-items:center;min-height:380px}
+.band h2{font-size:clamp(38px,3.4vw,56px);line-height:1.1}
+.band .intro{margin-top:var(--space-sm);max-width:48ch}
+.band .intro+.intro{color:var(--color-field-muted)}
+.toc{list-style:none;margin:0;padding:0}
+.toc a{display:flex;justify-content:space-between;align-items:baseline;gap:var(--space-md);padding-block:6px;border-top:1px solid var(--color-field-rule);text-decoration:none}
+.toc li:first-child a{border-top:0}
+.toc a span+span{color:var(--color-field-muted);text-align:right}
+.toc a:hover span:first-child{text-decoration:underline}
+.band :focus-visible{outline-color:var(--color-gold)}
+.band .fig figcaption{color:var(--color-field-muted);min-height:4.6em}
+.bay-box{overflow:hidden;display:grid;place-items:center}
+.bay{--hairline-plate:var(--color-field);--hairline-hi:var(--color-gold-light);--hairline-edge:var(--color-gold);--hairline-mid:var(--color-field-muted);--hairline-lo:var(--color-field-rule);cursor:crosshair;width:100%;max-width:370px;aspect-ratio:5/4;touch-action:pan-y}
+.bay svg{width:100%;height:100%;display:block}
+#bay{transform:scale(1.16)}#mesh{transform:scale(1.2)}
+@media(max-width:1080px){.band .w{grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:0}.band .toc{grid-row:2;grid-column:1}.band .fig{grid-row:1/3;grid-column:2}}
+@media(max-width:700px){.band .w{grid-template-columns:minmax(0,1fr)}.band .toc,.band .fig{grid-row:auto;grid-column:auto}}
 
-/* ---- chapter opener (Alex Zou spread) ---- */
-.chapter{padding-top:clamp(64px,8vw,120px)}
-.spread{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);min-height:min(92svh,860px);border-block:1px solid var(--line)}
-.spread .plate{position:relative;overflow:hidden;background:var(--bg2)}
-.spread .plate img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.spread .plate img.contain{object-fit:contain;padding:calc(var(--k,14)*var(--kv,1vw)*.86 + 44px) 6% 60px;background:var(--paper)}
-.spread .plate .bin{position:absolute;inset:0;padding:18px;opacity:.5;color:#cfc4ba;line-height:1.5}
-.spread .plate h2{position:absolute;left:clamp(14px,2vw,28px);top:clamp(14px,2vw,28px);font:400 calc(var(--k,14) * 1vw)/.82 var(--d);text-transform:uppercase;color:#fff;letter-spacing:-.01em;z-index:2;text-shadow:0 2px 30px rgba(0,0,0,.35)}
-.spread .plate::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,31,77,.72) 0%,transparent 40%,transparent 66%,rgba(11,31,77,.7) 100%);pointer-events:none;z-index:1}
-.spread .plate.paper::after{display:none}.spread .plate.paper h2{color:#0b1f4d;text-shadow:none}.spread .plate.paper .cap{color:#0b1f4d}
-.spread .plate .cap{z-index:2}
-.spread .plate h2 .ch{display:inline-block}
-.spread .plate .cap{position:absolute;left:clamp(14px,2vw,28px);bottom:16px;right:16px;color:#fff}
-.spread .copy{padding:clamp(24px,4vw,64px);display:flex;flex-direction:column;gap:22px;justify-content:space-between}
-.ch-title{font:800 clamp(30px,2.8vw,48px)/1.05 var(--f);letter-spacing:-.03em}
-.spread .num b{font:400 clamp(56px,6vw,110px)/1 var(--d);background:linear-gradient(135deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
-.spread .kick{font:700 clamp(26px,2.4vw,42px)/1.08 var(--f);letter-spacing:-.025em;max-width:20ch}
-.spread .intro{text-align:justify;hyphens:auto;color:var(--ink);opacity:.82;max-width:52ch;font-size:clamp(16.5px,1.2vw,19.5px)}
-.toc{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
-.toc a{display:flex;justify-content:space-between;gap:14px;padding:12px 0;border-bottom:1px solid var(--line);text-decoration:none;font-size:17px;font-weight:600}
-.toc a span:last-child{font:400 12px var(--m);color:var(--dim);letter-spacing:.08em;white-space:nowrap}
-.toc a:hover{color:var(--acc)}
-@media(max-width:900px){.spread{grid-template-columns:1fr;min-height:0}.spread .plate{aspect-ratio:4/5}.spread .plate h2{font-size:calc(var(--k,14) * 1.8vw)}.spread .plate{--kv:1.8vw}}
+.entry{padding-block:var(--section);border-bottom:1px solid var(--color-rule);display:grid;grid-template-columns:minmax(290px,.4fr) minmax(0,1fr);gap:var(--space-lg) var(--gap);align-items:start}
+.entry:last-child{border-bottom:0}
+.entry h3{font-size:clamp(23px,1.75vw,30px);line-height:1.2}
+.about-it{display:grid;gap:var(--space-sm);align-content:start}
+.sum{font-size:18px;line-height:1.5}
+.note{color:var(--color-muted);font-size:16px;line-height:1.5}
+.links{display:flex;gap:var(--space-2xs) var(--space-lg);flex-wrap:wrap}
+.links a{color:var(--color-accent)}.links a:hover{color:var(--color-accent-deep)}
+.txt{display:grid;gap:var(--space-sm)}
+.txt ul{margin:0;padding-left:1.1em;display:grid;gap:var(--space-2xs)}
+summary{cursor:pointer;width:max-content;max-width:100%;padding-block:var(--space-2xs);font-weight:700}
+summary:hover{color:var(--color-accent)}
+details>div{display:grid;gap:var(--space-sm);padding-top:var(--space-2xs)}
+@media(max-width:900px){.entry{grid-template-columns:minmax(0,1fr)}}
 
-/* ---- entries ---- */
-.entry{display:grid;grid-template-columns:minmax(0,.5fr) minmax(0,1.5fr);gap:clamp(20px,3vw,56px);padding-block:clamp(40px,4.5vw,72px);border-bottom:2px solid var(--line)}
-.entry .side{position:sticky;top:84px;align-self:start;display:grid;gap:18px}
-.entry .id{display:flex;gap:12px;align-items:center}
-.entry .id b{font:600 13px var(--m);color:var(--on-acc);background:var(--acc);padding:3px 8px;letter-spacing:.06em}
-.entry h3{font:800 clamp(30px,3vw,54px)/1.02 var(--f);letter-spacing:-.035em}
-.entry .sum{font-size:clamp(17.5px,1.3vw,21px);font-weight:500;color:var(--ink);line-height:1.45}
-.meta{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:0;font-size:15px;font-weight:500}
-.meta dt{font:500 11.5px/1.9 var(--m);letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
-.meta dd{margin:0}
-.xlink{font:600 12.5px var(--m);letter-spacing:.1em;text-transform:uppercase;color:var(--acc);text-decoration:none}
-.xlink:hover{text-decoration:underline}
-.body{display:grid;gap:clamp(22px,3vw,36px)}
-.txt{display:grid;gap:14px;max-width:72ch;color:var(--ink);opacity:.86}
-.txt strong{color:var(--ink);font-weight:600}
-.txt ul{margin:0;padding-left:1.1em;display:grid;gap:6px}
-.txt h4{font:400 12px var(--m);letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin-top:6px}
-.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));border-top:2px solid var(--ink);border-bottom:1px solid var(--line)}
-.nums div{padding:16px 14px 16px 0}
-.nums b{display:block;font:400 clamp(34px,3.4vw,60px)/1 var(--d);letter-spacing:.01em;white-space:nowrap;color:var(--navy)}[data-contrast=dark] .nums b{color:var(--ink)}
-.nums{background:var(--tint);border-color:transparent!important;padding-inline:16px}
-.nums span{display:block;margin-top:6px}
-@media(max-width:900px){.entry{grid-template-columns:1fr}.entry .side{position:static}}
-
-/* ---- figures ---- */
-.figs{display:grid;gap:14px}
-.figs.two{grid-template-columns:repeat(2,minmax(0,1fr))}
-.figs.three{grid-template-columns:repeat(3,minmax(0,1fr))}
-@media(max-width:700px){.figs.two,.figs.three{grid-template-columns:1fr}}
+/* Pictures keep their own shape. Each row's width follows from its shapes and a height limit, and the text takes the rest. */
+@media(min-width:901px){.entry.fit{grid-template-columns:minmax(290px,1fr) min(70vw,calc(var(--tall)*var(--s)))}}
+.media{min-width:0}
+.media.row{display:flex;gap:var(--space-md);align-items:flex-start}
+.media.row>*{flex:var(--r) 1 0}
+.media.code{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--space-lg)}
+.media.pair{grid-template-columns:minmax(0,1fr) minmax(0,1.9fr);align-items:start}
 .fig{margin:0}
-.fig .frame{position:relative;background:var(--paper);aspect-ratio:4/3;overflow:hidden;display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);place-items:center}
-.fig .frame img{width:100%;height:100%;object-fit:contain;padding:clamp(8px,1.4vw,18px)}
-.fig .frame.photo{background:var(--bg2)}
-.fig .frame.photo img{object-fit:cover;padding:0}
-.fig .frame.tall{aspect-ratio:3/4}
-.fig .frame.auto{aspect-ratio:auto;display:block}
-.fig .frame.auto img{height:auto}
-.fig figcaption{margin-top:9px;font:500 12px/1.5 var(--m);letter-spacing:.05em;color:var(--dim);text-transform:uppercase}
-.fig figcaption b{color:var(--acc2);font-weight:400;margin-right:6px}
-.reveal-mask{position:absolute;inset:0;background:var(--acc);transform-origin:100% 50%;pointer-events:none}
+.fig figcaption{margin-top:var(--space-xs);font-size:16px;line-height:1.4;color:var(--color-muted)}
+.frame,.v3d,.vid{width:100%;aspect-ratio:var(--r,1.5);border-radius:var(--radius);overflow:hidden}
+.frame{position:relative;background:var(--color-paper-2)}.frame.clear{background:var(--color-panel)}
+.frame img{width:100%;height:100%;object-fit:cover}
+.sketch img{transform:scale(1.05)}
+.stackp{display:grid;gap:var(--space-sm)}
+@media(max-width:620px){.media.row{flex-direction:column;gap:var(--space-lg)}.media.row>*{flex:none;width:100%}.media.pair{grid-template-columns:minmax(0,1fr)}#d-nose .frame{width:56%}.media.row .v3d{aspect-ratio:1.2}}
 
-/* ---- 3D viewer ---- */
-.v3d{position:relative;background:var(--paper);aspect-ratio:4/3;overflow:hidden;width:100%}
+.launch{padding-block:var(--section)}
+.launch-head{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1fr) minmax(0,1.1fr);gap:var(--space-sm) var(--gap);align-items:start;margin-bottom:var(--space-lg)}
+.launch h3{font-size:clamp(23px,1.75vw,30px);line-height:1.2}
+.launch .links{margin-top:var(--space-2xs)}
+.mosaic{display:grid;grid-template-columns:repeat(2,minmax(0,1fr)) minmax(0,2.9fr);grid-template-areas:"team team lead" "rail lift lead";gap:var(--space-md);align-items:stretch}
+.lead{grid-area:lead}.team{grid-area:team}.rail{grid-area:rail}.lift{grid-area:lift}
+.mosaic .fig{display:grid;grid-template-rows:minmax(0,1fr) auto}
+.mosaic .frame,.mosaic .vid{aspect-ratio:auto;height:100%;position:relative}
+.mosaic .lead .frame,.mosaic .team .frame{aspect-ratio:3/2}
+.mosaic .rail .frame,.mosaic .lift .vid{min-height:110px}
+.mosaic .rail img,.mosaic video{position:absolute;inset:0}
+.lead figcaption{font-size:20px;color:var(--color-ink);font-weight:500}
+@media(max-width:900px){.launch-head{grid-template-columns:minmax(0,1fr)}.mosaic{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"lead lead" "team team" "rail lift"}.mosaic .rail .frame,.mosaic .lift .vid{aspect-ratio:4/3;height:auto}}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap);padding-bottom:var(--section)}
+.duo article{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:var(--space-lg);align-items:start;border-top:1px solid var(--color-rule);padding-top:var(--space-lg)}
+.duo .frame{aspect-ratio:1.1875}
+.duo .frame.stage{background:var(--color-stage)}.duo .stage img{object-fit:contain;padding:var(--space-sm)}
+.duo h3{font-size:clamp(23px,1.75vw,30px);line-height:1.2}
+@media(max-width:1150px){.duo article{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.duo{grid-template-columns:minmax(0,1fr)}}
+.frame[role=button]{cursor:zoom-in}.frame[role=button]:focus-visible{outline-offset:-3px}
+.zoom{border:0;padding:0;margin:auto;width:min(96vw,1500px);max-height:94svh;background:var(--color-panel);color:var(--color-stage-ink);border-radius:var(--radius)}
+.zoom::backdrop{background:var(--color-veil)}
+.zoom img{width:100%;height:auto;max-height:calc(94svh - 64px);object-fit:contain;background:var(--color-panel)}
+.zoom div{display:flex;justify-content:space-between;align-items:center;gap:var(--space-md);padding:var(--space-xs) var(--space-xs) var(--space-xs) var(--space-md);min-height:56px;font-size:15px}
+.zoom .btn{--color-ink:#141210;--color-muted:#5e574a;--color-paper-2:#f6f4ef}
+
+.v3d{position:relative;background:var(--color-stage);width:100%}
 .v3d canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab}
 .v3d canvas:active{cursor:grabbing}
-.v3d .poster{position:absolute;inset:0;margin:auto;max-width:90%;max-height:86%;object-fit:contain;transition:opacity .6s;pointer-events:none}
+.v3d .poster{position:absolute;inset:0;margin:auto;max-width:80%;max-height:80%;object-fit:contain;pointer-events:none}
 .v3d.live .poster{opacity:0}
 .v3d.failed canvas{display:none}.v3d.failed .poster{opacity:1}
-.v3d-ui{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);display:flex;gap:6px;flex-wrap:wrap;justify-content:center;width:max-content;max-width:calc(100% - 20px)}
-.v3d-ui button{font:400 11px var(--m);letter-spacing:.08em;text-transform:uppercase;min-height:34px;padding:0 12px;border-radius:999px;border:1px solid rgba(20,16,16,.25);background:rgba(255,253,249,.9);color:#141010;cursor:pointer}
-.v3d-ui button[aria-pressed=true]{background:#0b1f4d;color:#fff;border-color:#0b1f4d}
-.v3d-hint{position:absolute;top:10px;left:12px;font:400 11px var(--m);letter-spacing:.08em;text-transform:uppercase;color:#6b625b;pointer-events:none;transition:opacity .4s;margin:0}
-.v3d.touched .v3d-hint{opacity:0}
-.v3d .t-tap{display:none}.v3d.tap .t-tap{display:inline}.v3d.tap .t-drag{display:none}
-.v3d.loading::after{content:"Loading 3D…";position:absolute;top:10px;right:12px;font:400 11px var(--m);letter-spacing:.08em;text-transform:uppercase;color:#6b625b}
-
-/* ---- video ---- */
-.vid{position:relative;background:#000;aspect-ratio:4/3;overflow:hidden}
+.v3d-ui{position:absolute;left:var(--space-md);bottom:var(--space-md);display:flex;gap:var(--space-xs);flex-wrap:wrap;max-width:calc(100% - 32px)}
+.v3d-ui button{font:400 14px/1 var(--font-body);min-height:36px;padding-inline:var(--space-sm);border-radius:var(--radius);border:1px solid var(--color-stage-muted);background:var(--color-panel);color:var(--color-stage-ink);cursor:pointer;white-space:nowrap}
+.v3d-ui button:hover{border-color:var(--color-stage-ink)}
+.v3d-ui button[aria-pressed=true]{background:var(--color-stage-ink);color:var(--color-panel);border-color:var(--color-stage-ink)}
+.v3d-hint{position:absolute;top:var(--space-sm);left:var(--space-md);font-size:14px;color:var(--color-stage-muted);pointer-events:none}
+.v3d.touched .v3d-hint{visibility:hidden}
+.t-tap{display:none}.v3d.tap .t-tap{display:inline}.v3d.tap .t-drag{display:none}
+.v3d.loading::after{content:"Loading 3D model";position:absolute;top:var(--space-sm);right:var(--space-md);font-size:14px;color:var(--color-stage-muted)}
+@media(max-width:700px){.v3d-ui{gap:var(--space-2xs);left:var(--space-xs);max-width:calc(100% - 16px)}.v3d-ui button{font-size:15px;padding-inline:var(--space-xs)}}
+.vid{background:var(--color-field)}
 .vid video{width:100%;height:100%;object-fit:cover}
 
-/* ---- code viewer ---- */
-.cv-window{border:1px solid var(--line);background:var(--paper);overflow:hidden}
-
-.cv-bar{display:flex;align-items:center;gap:12px;padding:8px 10px 8px 14px;border-bottom:1px solid var(--line);flex-wrap:wrap}
-.cv-file{font:400 12px var(--m);letter-spacing:.06em;color:var(--dim);flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.cv-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.cv-seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:2px}
-.cv-seg button,.cv-copy{font:400 11.5px var(--m);min-height:32px;border:0;background:transparent;color:var(--dim);padding:0 11px;border-radius:999px;cursor:pointer}
-.cv-seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-.cv-copy{border:1px solid var(--line)}
-.cv-body{display:grid;grid-template-columns:auto minmax(0,1fr);max-height:min(520px,68vh);overflow:auto;font:400 13px/1.65 var(--m)}
+.cv-window,.term{border:1px solid var(--color-rule);background:var(--color-paper-2);overflow:hidden;border-radius:var(--radius)}
+.cv-bar{display:flex;align-items:center;gap:var(--space-sm);padding:var(--space-xs) var(--space-xs) var(--space-xs) var(--space-md);border-bottom:1px solid var(--color-rule);flex-wrap:wrap}
+.cv-file{font-weight:500;font-size:15px;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cv-actions{display:flex;gap:var(--space-xs);align-items:center;flex-wrap:wrap}
+.cv-seg{display:inline-flex;border:1px solid var(--color-muted);border-radius:var(--radius);overflow:hidden}
+.cv-seg button,.cv-copy{font:400 14px/1 var(--font-body);min-height:36px;border:0;background:transparent;color:var(--color-ink);padding-inline:var(--space-sm);cursor:pointer;white-space:nowrap}
+.cv-seg button:hover,.cv-copy:hover{background:var(--color-rule)}
+.cv-seg button[aria-pressed=true]{background:var(--color-ink);color:var(--color-paper)}
+.cv-copy{border:1px solid var(--color-muted);border-radius:var(--radius)}
+.cv-seg button:focus-visible{outline-offset:-4px}
+.cv-body{display:grid;grid-template-columns:auto minmax(0,1fr);max-height:var(--code,min(400px,48svh));overflow:auto;font:400 13.5px/1.6 var(--font-code);font-feature-settings:"zero";font-variant-ligatures:none}
 .cv-body[hidden]{display:none}
-.cv-body pre{margin:0;padding:14px 0;white-space:pre}
-.cv-nums{color:#6d625b;text-align:right;padding-inline:14px 12px!important;user-select:none;position:sticky;left:0;background:inherit}
-.cv-window .cv-nums{background:var(--paper)}
-.cv-code{padding-right:20px!important;color:var(--ink);tab-size:4}
-.cv-code code{font:inherit}
-.token.comment{color:#8a7d73;font-style:italic}.token.keyword,.token.directive,.token.directive-hash{color:#ff7a59}
-.token.string,.token.char{color:#e9c46a}.token.number,.token.boolean,.token.constant{color:#8ecae6}
-.token.function{color:#f4a261}.token.macro,.token.property,.token.class-name{color:#ffb4a2}.token.operator,.token.punctuation{color:#a2958b}
-.token.keyword,.token.directive,.token.directive-hash{color:#2f5bff}.token.string,.token.char{color:#0f766e}.token.number,.token.boolean,.token.constant{color:#0369a1}.token.function{color:#7c3aed}.token.comment{color:#7a8499}.token.operator,.token.punctuation{color:#5b6478}.token.macro,.token.property,.token.class-name{color:#b45309}
-[data-contrast=dark] .cv-window,[data-contrast=dark] .term,[data-contrast=dark] .cv-window .cv-nums{background:#0e1830}
-[data-contrast=dark] .token.keyword{color:#7fa0ff}[data-contrast=dark] .token.string{color:#5eead4}[data-contrast=dark] .token.number{color:#7dd3fc}[data-contrast=dark] .token.function{color:#c4b5fd}[data-contrast=dark] .token.comment{color:#8796b5}
-.gh{font:400 12px var(--m);letter-spacing:.1em;text-transform:uppercase;color:var(--acc)}
-.term{border:1px solid var(--line);background:var(--paper);font:400 13px/1.55 var(--m)}
-
-.term pre{margin:0;padding:12px 16px;color:var(--dim);white-space:pre-wrap;border-bottom:1px solid var(--line)}
-.term table{width:100%;border-collapse:collapse}
-.term th{text-align:left;font-weight:400;color:var(--dim);padding:8px 16px 4px;border-bottom:1px solid var(--line)}
-.term td{padding:2px 16px}.term td:first-child,.term th:first-child{width:3em;color:var(--dim)}
+.cv-body pre{margin:0;padding-block:var(--space-md);white-space:pre}
+.cv-body .cv-nums{color:var(--color-muted);text-align:right;padding-inline:var(--space-md) var(--space-sm);user-select:none;position:sticky;left:0;background:var(--color-paper-2)}
+.cv-body .cv-code{padding-right:var(--space-lg);tab-size:4}
+.cv-code code,.term pre{font-family:var(--font-code)}
+.txt code{font:.88em var(--font-code)}
+.token.comment{color:var(--code-note)}.token.keyword,.token.directive,.token.directive-hash{color:var(--code-key)}.token.string,.token.char{color:var(--code-str)}.token.number,.token.boolean,.token.constant{color:var(--code-num)}.token.function{color:var(--code-fn)}.token.macro,.token.property,.token.class-name{color:var(--code-type)}.token.operator,.token.punctuation{color:var(--color-muted)}
+.term{font:400 13.5px/1.6 var(--font-code);font-feature-settings:"zero"}
+.term pre{margin:0;padding:var(--space-md);color:var(--color-muted);white-space:pre-wrap;border-bottom:1px solid var(--color-rule)}
+.term table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.term th{text-align:left;font:400 14px/1.4 var(--font-body);color:var(--color-muted);padding:var(--space-xs) var(--space-md) var(--space-2xs)}
+.term td{padding:2px var(--space-md)}.term td:first-child,.term th:first-child{width:4em;color:var(--color-muted)}
 .term td:last-child,.term th:last-child{text-align:right}
-.term tr.gap td{text-align:center;color:var(--dim)}
-.term tr.hit td{color:var(--acc)}
-.term tbody tr:last-child td{padding-bottom:10px}
+.term tr.gap td{text-align:center;color:var(--color-muted)}
+.term tr.hit td{color:var(--color-accent);font-weight:700}
+.term tbody tr:last-child td{padding-bottom:var(--space-sm)}
+@media(max-width:700px){.cv-body,.term{font-size:13px}.cv-seg button,.cv-copy{font-size:14px;padding-inline:var(--space-xs)}.cv-file{flex-basis:100%}}
 
-/* ---- competitions: full bleed ---- */
-.bleed{position:relative;margin-inline:calc(var(--pad) * -1);overflow:hidden;background:#000}
-.bleed img{width:100%;height:min(86svh,860px);object-fit:cover}
-.bleed .over{position:absolute;inset:auto 0 0 0;padding:var(--pad);display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;color:#fff}
-.bleed .over h3{font:400 clamp(64px,11vw,200px)/.84 var(--d);text-transform:uppercase;text-shadow:0 4px 40px rgba(0,0,0,.5)}
-.bleed::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 38%,rgba(11,31,77,.88));pointer-events:none}.bleed .over{z-index:1}
-.bleed .over p{max-width:34ch}
-
-/* ---- experience / about / contact ---- */
-.sec{padding-block:clamp(64px,9vw,140px)}
-.sec-head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:30px}
-.sec-head h2{font:400 clamp(56px,9vw,170px)/.84 var(--d);text-transform:uppercase}
-.xp{display:grid;grid-template-columns:200px minmax(0,1fr);gap:28px;padding-block:22px;border-top:1px solid var(--line)}
-.xp:last-of-type{border-bottom:1px solid var(--line)}
-.xp h3{font:700 clamp(19px,1.5vw,24px)/1.2 var(--f);letter-spacing:-.015em}
-.xp ul{margin:10px 0 0;padding-left:1.1em;color:var(--ink);opacity:.85;display:grid;gap:5px;max-width:76ch;font-size:16.5px}
-.skills{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
-.skills span{font:400 12px var(--m);letter-spacing:.06em;border:1px solid var(--line);border-radius:999px;padding:7px 12px}
-@media(max-width:700px){.xp{grid-template-columns:1fr;gap:4px}}
-.about-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,5vw,80px);align-items:end}
-.about-grid img{width:100%;aspect-ratio:4/5;object-fit:cover}
-.about-grid p{font-size:clamp(18px,1.4vw,23px);line-height:1.5;max-width:46ch}
-.about-grid p+p{margin-top:16px;color:var(--dim)}
-@media(max-width:780px){.about-grid{grid-template-columns:1fr}.about-grid img{max-width:320px}}
-.contact{text-align:left}
-.contact .big{font:400 clamp(56px,11vw,210px)/.84 var(--d);text-transform:uppercase;text-decoration:none;display:block;word-break:break-word}
-
-.contact .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
-
-/* Short laptop screens (768–820px tall): tighten the chapter openers so each fits one screen. */
-@media (min-width:901px) and (max-height:900px){.spread .plate{--kv:.85vw}.spread .plate h2{font-size:calc(var(--k,14) * .85vw)}.spread .copy{gap:14px;padding-block:28px}.toc a{padding:8px 0;font-size:16px}.spread .kick{font-size:clamp(24px,2.2vw,38px)}}
-/* Let the browser skip layout and painting for sections far off screen. */
-.entry,.spread,.sec,.index{content-visibility:auto;contain-intrinsic-size:auto 900px}
-.bin{position:relative;contain:layout paint}
-.bin::after{content:"";position:absolute;top:0;bottom:0;left:0;width:28%;background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--acc2) 30%,transparent),transparent);animation:sweep 5s linear infinite;pointer-events:none}
-@keyframes sweep{from{transform:translateX(-100%)}to{transform:translateX(360%)}}
-@media (prefers-reduced-motion:reduce){.bin::after{display:none}}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+.sec{padding-block:var(--section)}
+.sec h2{font-size:clamp(30px,2.6vw,44px);line-height:1.15}
+.sec-head{display:flex;justify-content:space-between;align-items:center;gap:var(--space-md);flex-wrap:wrap;margin-bottom:var(--space-md)}
+.xp{display:grid;grid-template-columns:minmax(150px,.2fr) minmax(0,1fr);gap:var(--space-2xs) var(--gap);padding-block:var(--space-md);border-top:1px solid var(--color-rule)}
+.xp h3{font-size:18px;line-height:1.35}
+.xp .when{color:var(--color-muted);font-variant-numeric:tabular-nums}
+.xp ul{margin:var(--space-xs) 0 0;padding-left:1.1em;display:grid;gap:var(--space-2xs) var(--space-xl)}
+@media(min-width:1100px){.xp ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.xp ul.none{list-style:none;padding:0;margin:0}
+@media(max-width:760px){.xp{grid-template-columns:minmax(0,1fr)}}
+#about{border-top:1px solid var(--color-rule)}
+.about-grid{display:grid;grid-template-columns:240px minmax(0,1fr);gap:var(--gap);align-items:start}
+.about-grid img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:var(--radius)}
+.about-grid p{font-size:18px;line-height:1.55;margin-top:var(--space-sm);max-width:80ch}
+@media(max-width:620px){.about-grid{grid-template-columns:minmax(0,1fr)}.about-grid img{width:220px}}
+.contact{background:var(--color-field)}
+.contact h2,.contact .mail{color:var(--color-gold)}
+.contact .mail{font-weight:700;font-size:clamp(21px,2.4vw,38px);line-height:1.3;display:inline-block;margin-block:var(--space-sm)}
+.contact .row{display:flex;gap:var(--space-xs);flex-wrap:wrap;margin-top:var(--space-md)}
+.entry,.band,.sec,.index,.launch,.duo{content-visibility:auto;contain-intrinsic-size:auto 620px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
 </head>
 <body>
-
-<header class="bar">
-  <a class="brand" href="#top">KG</a>
-  <nav aria-label="Chapters" class="mono">
-    <a href="#design">Design</a>
-    <a href="#simulation">Simulation</a>
-    <a href="#programming">Programming</a>
-    <a href="#competitions">Competitions</a>
-    <a href="#experience">Experience</a>
-    <a href="#contact">Contact</a>
-  </nav>
+<header class="bar"><div class="in">
+  <a class="brand" href="#top" aria-label="KG, back to top">KG</a>
+  <nav aria-label="Sections"><a href="#design">Design</a><a href="#simulation">Simulation</a><a href="#programming">Programming</a><a href="#competitions">Competitions</a><a href="#experience">Experience</a><a href="#contact">Contact</a></nav>
   <div class="tools">
-    <button type="button" class="pill" id="contrast" aria-pressed="false" title="Switch between dark and light"><span class="dot"></span>Contrast</button>
-    <button type="button" class="pill menu-btn" id="menu-open" aria-expanded="false" aria-controls="sheet">Menu</button>
-    <a class="pill solid" href="assets/Kevin-Ghezelji-Resume.pdf" target="_blank" rel="noopener">Résumé</a>
+    <button type="button" class="btn quiet" id="contrast" aria-pressed="false" title="Switch between dark and light">Contrast</button>
+    <button type="button" class="btn menu-btn" id="menu-open" aria-expanded="false" aria-controls="sheet">Menu</button>
+    <a class="btn solid" href="assets/Kevin-Ghezelji-Resume.pdf" target="_blank" rel="noopener">Résumé</a>
   </div>
-</header>
-<div class="prog" id="prog"></div>
-<div class="sheet" id="sheet" role="dialog" aria-label="Chapters" aria-modal="true">
-  <button type="button" class="pill close" id="menu-close">Close</button>
-  <a href="#design">Design</a>
-  <a href="#simulation">Simulation</a>
-  <a href="#programming">Programming</a>
-  <a href="#competitions">Competitions</a>
-  <a href="#experience">Experience</a>
-  <a href="#contact">Contact</a>
-  <div class="row"><button type="button" class="pill" id="contrast-m"><span class="dot"></span>Contrast</button><a class="pill solid" style="font:500 12px var(--m);border:0;padding:0 16px;letter-spacing:.1em" href="assets/Kevin-Ghezelji-Resume.pdf" target="_blank" rel="noopener">Résumé</a></div>
+</div></header>
+<div class="sheet" id="sheet" role="dialog" aria-label="Sections" aria-modal="true">
+  <button type="button" class="btn close" id="menu-close">Close</button>
+  <a href="#design">Design</a><a href="#simulation">Simulation</a><a href="#programming">Programming</a><a href="#competitions">Competitions</a><a href="#experience">Experience</a><a href="#contact">Contact</a>
+  <div class="row"><button type="button" class="btn" id="contrast-m">Contrast</button><a class="btn solid" href="assets/Kevin-Ghezelji-Resume.pdf" target="_blank" rel="noopener">Résumé</a><a class="btn" href="https://www.linkedin.com/in/kevinghezelji" target="_blank" rel="noopener">LinkedIn</a></div>
 </div>
-
 <main>
-<!-- ================= HERO ================= -->
 <section class="hero w" id="top">
-
   <div class="hero-main">
-    <h1 aria-label="Kevin Ghezelji"><span class="ln"><span>Kevin</span></span><span class="ln"><span>Ghezelji</span></span></h1>
-    <figure><img src="assets/headshot.webp" alt="Portrait of Kevin Ghezelji" width="533" height="800"></figure>
+    <h1 aria-label="Kevin Ghezelji"><span>Kevin</span><span>Ghezelji</span></h1>
+    <figure><img src="assets/headshot.webp" alt="Portrait of Kevin Ghezelji" width="533" height="800" fetchpriority="high"></figure>
   </div>
   <div class="hero-foot">
     <div>
       <p class="lede">Mechanical engineering student at the University of Ottawa. I design rocket structures for uORocketry and check them in FEA.</p>
-      <div class="cta"><a class="pill solid" href="#index">See my work</a><a class="pill" href="assets/Kevin-Ghezelji-Resume.pdf" target="_blank" rel="noopener">Résumé</a><a class="pill" href="#contact">Contact</a></div>
+      <div class="cta"><a class="btn solid" href="#index">See my work</a><a class="btn" href="assets/Kevin-Ghezelji-Resume.pdf" target="_blank" rel="noopener">Résumé</a><a class="btn" href="https://www.linkedin.com/in/kevinghezelji" target="_blank" rel="noopener">LinkedIn</a><a class="btn" href="#contact">Contact</a></div>
     </div>
     <dl class="facts">
-      <div><dt>Looking for</dt><dd style="color:var(--acc);font-weight:600">A Summer 2027 internship or co-op</dd></div>
+      <div><dt>Looking for</dt><dd class="goal">A Summer 2027 internship or <span class="nb">co-op</span></dd></div>
       <div><dt>Now</dt><dd>Airframe Lead and Chief Safety Officer at uORocketry</dd></div>
-      <div><dt>Leading</dt><dd>uORocketry's airframe division</dd></div>
+      <div><dt>Leading</dt><dd>uORocketry’s airframe division</dd></div>
       <div><dt>Designing</dt><dd>The airframe and internal structures for Ante Incendium, our next rocket</dd></div>
     </dl>
   </div>
 </section>
-
-<!-- ================= INDEX ================= -->
-<section class="index w" id="index">
-  <div class="index-head"><h2>Work</h2></div>
+<section class="index w" id="index" aria-labelledby="h-work">
+  <h2 id="h-work">Work</h2>
   <ol class="idx">
-    <li><a href="#design"><h3>Design</h3><p class="dim">Rocket bulkheads, a thrust plate, the avionics bay structure, a nosecone avionics bay, a filament winder, and two course projects.</p><span class="arr">→</span></a></li>
-    <li><a href="#simulation"><h3>Simulation</h3><p class="dim">FEA on the rocket parts, nosecone CFD in ANSYS Fluent, and a RasAero II flight prediction.</p><span class="arr">→</span></a></li>
-    <li><a href="#programming"><h3>Programming</h3><p class="dim">An SIR epidemic model and a log analyzer in C, and Arduino sun tracking.</p><span class="arr">→</span></a></li>
-    <li><a href="#competitions"><h3>Competitions</h3><p class="dim">Launch Canada 2026 with uORocketry, and two uOttawa design days.</p><span class="arr">→</span></a></li>
+    <li><a href="#design"><h3>Design</h3><p>Rocket bulkheads, a thrust plate, the avionics bay structure, a nosecone avionics bay, a filament winder, and two course projects.</p></a></li>
+    <li><a href="#simulation"><h3>Simulation</h3><p>FEA on the rocket parts, nosecone CFD in ANSYS Fluent, and a RasAero II flight prediction.</p></a></li>
+    <li><a href="#programming"><h3>Programming</h3><p>An SIR epidemic model and a log analyzer in C, and Arduino sun tracking.</p></a></li>
+    <li><a href="#competitions"><h3>Competitions</h3><p>Launch Canada 2026 with uORocketry, and two uOttawa design days.</p></a></li>
   </ol>
 </section>
-
-<div class="w"><div class="dots" data-dots="32x4" aria-hidden="true"></div></div>
-
-<!-- ================= 01 DESIGN ================= -->
 <section class="chapter" id="design" aria-labelledby="h-design">
-  <div class="spread">
-    <div class="plate paper"><img class="contain" style="--k:13" src="assets/bulkhead-motor-final.webp" alt="" loading="lazy" decoding="async"><h2 id="h-design" data-split style="--k:13">Design</h2><p class="cap mono">Perigee-gee motor bulkhead, final design</p></div>
-    <div class="copy">
-      <p class="intro">CAD work for uORocketry and two course projects, modelled in SolidWorks and Onshape. You can drag the 3D models to turn them, and each rocket part links to its FEA in the Simulation section.</p>
-      <ol class="toc">
-        <li><a href="#d-motor"><span>Motor bulkhead</span><span>Perigee-gee</span></a></li>
-        <li><a href="#d-avionics"><span>Avionics bulkhead</span><span>Perigee-gee</span></a></li>
-        <li><a href="#d-nose"><span>Nosecone avionics bay</span><span>Perigee-gee</span></a></li>
-        <li><a href="#d-thrust"><span>Thrust plate and boat tail</span><span>Ante Incendium</span></a></li>
-        <li><a href="#d-avbay"><span>Avionics bay structure</span><span>Ante Incendium</span></a></li>
-        <li><a href="#d-winder"><span>Filament winder</span><span>In progress</span></a></li>
-        <li><a href="#d-keycurve"><span>KeyCurve keyboard</span><span>GNG2101</span></a></li>
-        <li><a href="#d-solar"><span>Solar Automation Module</span><span>CEED</span></a></li>
-      </ol>
-    </div>
-  </div>
-
-  <div class="w">
-    <article class="entry" id="d-motor">
-      <div class="side">
-        <div class="id"><span class="mono dim">Perigee-gee · 2026</span></div>
-        <h3>Motor bulkhead</h3>
-        <p class="sum">Designed from the ground up, then redesigned from its FEA results before it was machined.</p>
-        <dl class="meta"><dt>Rocket</dt><dd>Perigee-gee, 1st overall at Launch Canada 2026</dd><dt>Tools</dt><dd>SolidWorks</dd><dt>Status</dt><dd>Machined, flew on Perigee-gee</dd></dl>
-        <a class="xlink" href="#s-motor">See its FEA</a>
-      </div>
-      <div class="body">
-        <div class="txt"><p>The outer walls run as long as the 3" airframe allows, to maximize bonding area with the body tube, and inner grooves cut weight while keeping strength for launch loads. Switch between the early solid version and the final grooved part below.</p></div>
-        <div class="figs two">
-          <figure class="fig"><div class="v3d" data-models="motor-bulkhead,motor-bulkhead-early">
-            <img class="poster" src="assets/bulkhead-motor-v1.webp" alt="">
-            <canvas role="img" aria-label="Interactive 3D model of the motor bulkhead"></canvas>
-            <p class="v3d-hint"><span class="t-drag">Drag to rotate · Scroll to zoom</span><span class="t-tap">Tap to rotate</span></p>
-            <div class="v3d-ui"><button type="button" data-act="model" data-model="motor-bulkhead-early" data-cap="Early version: a solid block, before the lightening grooves" aria-pressed="false">Early</button><button type="button" data-act="model" data-model="motor-bulkhead" data-cap="Final design, as machined" aria-pressed="true">Final</button></div>
-          </div><figcaption data-cap>Final design, as machined</figcaption></figure>
-          <figure class="fig"><div class="frame photo"><img src="assets/bulkhead-manufactured.webp" alt="The machined motor bulkhead" loading="lazy" decoding="async"></div><figcaption>The machined part</figcaption></figure>
-        </div>
-      </div>
-    </article>
-
-    <article class="entry" id="d-avionics">
-      <div class="side">
-        <div class="id"><span class="mono dim">Perigee-gee · 2026</span></div>
-        <h3>Avionics bulkhead</h3>
-        <p class="sum">Redesigned the bulkhead that closes off the flight avionics bay and carries the eyebolt for the recovery harness.</p>
-        <dl class="meta"><dt>Rocket</dt><dd>Perigee-gee</dd><dt>Tools</dt><dd>SolidWorks</dd></dl>
-        <a class="xlink" href="#s-avionics">See its FEA</a>
-      </div>
-      <div class="body">
-        <div class="figs two">
-          <figure class="fig"><div class="v3d" data-models="avionics-bulkhead">
-            <img class="poster" src="assets/bulkhead-avionics-loads.webp" alt="">
-            <canvas role="img" aria-label="Interactive 3D model of the avionics bulkhead"></canvas>
-            <p class="v3d-hint"><span class="t-drag">Drag to rotate · Scroll to zoom</span><span class="t-tap">Tap to rotate</span></p>
-          </div><figcaption>Avionics bulkhead</figcaption></figure>
-          <figure class="fig"><div class="frame photo"><img src="assets/avionics-bulkhead.webp" alt="The machined avionics bulkhead on the avionics bay, with its U-bolt, two brass charge wells and threaded rods" loading="lazy" decoding="async"></div><figcaption>The finished bulkhead on the flight avionics bay</figcaption></figure>
-        </div>
-      </div>
-    </article>
-
-    <article class="entry" id="d-nose">
-      <div class="side">
-        <div class="id"><span class="mono dim">Perigee-gee · 2026</span></div>
-        <h3>Nosecone avionics bay</h3>
-        <p class="sum">Made the preliminary design for a new nosecone avionics bay, so the team's first student-designed nosecone could carry a Featherweight GPS, its antenna and a battery.</p>
-        <dl class="meta"><dt>Rocket</dt><dd>Perigee-gee</dd><dt>Tools</dt><dd>SolidWorks</dd><dt>Stage</dt><dd>Preliminary design</dd></dl>
-      </div>
-      <div class="body">
-        <div class="txt"><p>The tip base was shortened and the 1" threaded rod replaced with a 5" rod. A bulkhead at its end holds the rod bolt and a U-bolt for the parachute shock cords. Three fibreglass plates on a 3D-printed PLA exoskeleton each hold one GPS component.</p></div>
-        <div class="figs two">
-          <figure class="fig"><div class="v3d" data-models="nose-redesigned,nose-original">
-            <img class="poster" src="assets/nose-gps.webp" alt="">
-            <canvas role="img" aria-label="Interactive 3D model of the nosecone tip assembly"></canvas>
-            <p class="v3d-hint"><span class="t-drag">Drag to rotate · Scroll to zoom</span><span class="t-tap">Tap to rotate</span></p>
-            <div class="v3d-ui"><button type="button" data-act="model" data-model="nose-original" data-cap="Original: a short rod and eyebolt hold the tip, with no room for a GPS" aria-pressed="false">Original</button><button type="button" data-act="model" data-model="nose-redesigned" data-cap="Redesigned: 5&quot; rod, GPS exoskeleton with fibreglass plates, and U-bolt" aria-pressed="true">Redesigned</button><button type="button" data-act="mine" aria-pressed="true">Highlight GPS bay</button></div>
-          </div><figcaption data-cap>Redesigned: 5" rod, GPS exoskeleton with fibreglass plates, and U-bolt</figcaption></figure>
-          <figure class="fig"><div class="frame"><img src="assets/nose-gps.webp" alt="CAD render of the redesigned nosecone in section, showing the GPS housing, 5 inch rod and U-bolt" loading="lazy" decoding="async"></div><figcaption>Section render of the redesigned nosecone</figcaption></figure>
-        </div>
-      </div>
-    </article>
-
-    <article class="entry" id="d-thrust">
-      <div class="side">
-        <div class="id"><span class="mono dim">Ante Incendium · 2026–27</span></div>
-        <h3>Thrust plate and boat tail</h3>
-        <p class="sum">I designed the thrust plate and made major design changes to the boat tail.</p>
-        <dl class="meta"><dt>Rocket</dt><dd>Ante Incendium, in design</dd><dt>Tools</dt><dd>SolidWorks</dd><dt>Material</dt><dd>6061-T6 aluminum</dd></dl>
-        <a class="xlink" href="#s-thrust">See the thrust plate FEA</a>
-      </div>
-      <div class="body">
-        <div class="txt"><p>The <strong>thrust plate</strong> is where the motor pushes on the rocket. The 98&nbsp;mm motor bears on its inner lip, and the plate passes that load out to the airframe. Behind it, the <strong>boat tail</strong> tapers the 6.17&nbsp;in airframe down to 4.5&nbsp;in around the motor to cut base drag.</p></div>
-        <div class="figs two">
-          <figure class="fig"><div class="v3d" data-models="ante-thrust-plate,ante-boattail">
-            <canvas role="img" aria-label="Interactive 3D model of the thrust plate and boat tail"></canvas>
-            <p class="v3d-hint"><span class="t-drag">Drag to rotate · Scroll to zoom</span><span class="t-tap">Tap to rotate</span></p>
-            <div class="v3d-ui"><button type="button" data-act="model" data-model="ante-thrust-plate" data-cap="Thrust plate: the 98 mm motor bears on its inner lip" aria-pressed="true">Thrust plate</button><button type="button" data-act="model" data-model="ante-boattail" data-cap="Boat tail: tapers the 6.17 in airframe down to 4.5 in around the motor" aria-pressed="false">Boat tail</button></div>
-          </div><figcaption data-cap>Thrust plate: the 98 mm motor bears on its inner lip</figcaption></figure>
-          <figure class="fig"><div class="frame photo tall"><img src="assets/ante-boattail.webp" alt="CAD render of the base of Ante Incendium: the fins, with the boat tail tapering in at the bottom" loading="lazy" decoding="async"></div><figcaption>The boat tail, at the base of Ante Incendium</figcaption></figure>
-        </div>
-      </div>
-    </article>
-
-    <article class="entry" id="d-avbay">
-      <div class="side">
-        <div class="id"><span class="mono dim">Ante Incendium · 2026–27</span></div>
-        <h3>Avionics bay structure</h3>
-        <p class="sum">I designed the two bulkheads and four struts that hold the avionics bay.</p>
-        <dl class="meta"><dt>Rocket</dt><dd>Ante Incendium</dd><dt>Tools</dt><dd>SolidWorks</dd><dt>Material</dt><dd>6061-T6 aluminum</dd></dl>
-      </div>
-      <div class="body">
-        <div class="txt"><p>The struts let the bay go into the rocket as one assembled unit. The bay's removable panels fasten into the bulkheads, so the electronics can still be worked on once it's installed. The top bulkhead carries the U-bolt for the recovery harness.</p></div>
-        <div class="figs two">
-          <figure class="fig"><div class="v3d" data-models="ante-av-bulkhead">
-            <canvas role="img" aria-label="Interactive 3D model of the avionics bay bulkhead"></canvas>
-            <p class="v3d-hint"><span class="t-drag">Drag to rotate · Scroll to zoom</span><span class="t-tap">Tap to rotate</span></p>
-          </div><figcaption>Avionics bay bulkhead</figcaption></figure>
-          <figure class="fig"><div class="frame"><img src="assets/ante-avbay.webp" alt="Render of the avionics bay: two bulkheads joined by four struts, with a U-bolt and terminal blocks on top" loading="lazy" decoding="async"></div><figcaption>Avionics bay assembly</figcaption></figure>
-        </div>
-      </div>
-    </article>
-
-    <article class="entry" id="d-winder">
-      <div class="side">
-        <div class="id"><span class="mono dim">uORocketry · In progress</span></div>
-        <h3>Automated filament winder</h3>
-        <p class="sum">A filament winding machine so uORocketry can make consistent composite body tubes, nosecones and pressure vessels in-house.</p>
-        <dl class="meta"><dt>Status</dt><dd>In design</dd><dt>Planned materials</dt><dd>3D-printed parts, aluminum extrusion, stepper motors</dd></dl>
-      </div>
-      <div class="body">
-        <div class="txt">
-          <p>The winder is still being researched and designed, and nothing has been built yet. I'm working on three of its subsystems:</p>
-          <ul><li><strong>Gear reduction</strong> drops the stepper's speed and raises torque to turn the mandrel.</li><li><strong>Active tension controller</strong> holds fibre tension constant during a wind, so every layer is consistent.</li><li><strong>Delivery head drive</strong>: a pulley system translates the head along the mandrel to set the wind angle.</li></ul>
-          <p>Alongside it I'm researching metal-lined composite overwrapped pressure vessels (COPVs) for a future liquid oxygen rocket, including tanks that carry structural load.</p>
-        </div>
-        <div class="figs two">
-          <figure class="fig"><div class="frame"><img src="assets/winder-sketch-1.webp" alt="Sketch of the winder rail and mandrel" loading="lazy" decoding="async"></div><figcaption>Early concept: rail and mandrel</figcaption></figure>
-          <figure class="fig"><div class="frame"><img src="assets/winder-sketch-2.webp" alt="Sketch of the fibre delivery assembly" loading="lazy" decoding="async"></div><figcaption>Early concept: fibre delivery</figcaption></figure>
-        </div>
-      </div>
-    </article>
-
-    <article class="entry" id="d-keycurve">
-      <div class="side">
-        <div class="id"><span class="mono dim">GNG2101 · 2026</span></div>
-        <h3>KeyCurve one-handed keyboard</h3>
-        <p class="sum">A one-handed keyboard that keeps the full QWERTY layout and builds in a trackpad. Our team built it for $74.04 against a $100 budget.</p>
-        <dl class="meta"><dt>Team</dt><dd>Student design team</dd><dt>Tools</dt><dd>SolidWorks, Inkscape</dd></dl>
-        <a class="xlink" href="#p-keycurve">See the wiring</a>
-      </div>
-      <div class="body">
-        <div class="txt"><p>All 83 keys sit on a <strong>30° fan</strong> that follows the sweep of a left hand, at the standard 19.05&nbsp;mm key spacing so muscle memory still works. It keeps the full key set, with F-keys, arrows, Home and End, and the trackpad sits at the end of the arc. The switches mount in a laser-cut MDF plate on a 3D-printed PLA case, printed in sections because it's larger than the printer bed.</p></div>
-        <div class="figs two">
-          <figure class="fig"><div class="frame photo"><img src="assets/kc-typing.webp" alt="Someone typing on KeyCurve with one hand during a typing test" loading="lazy" decoding="async"></div><figcaption>One-handed typing test</figcaption></figure>
-          <figure class="fig"><div class="frame photo"><img src="assets/kc-cad.webp" alt="Exploded CAD view of KeyCurve: the top cover, the switch plate with its key cutouts, and the case with a trackpad opening" loading="lazy" decoding="async"></div><figcaption>CAD: top cover, switch plate and case</figcaption></figure>
-        </div>
-      </div>
-    </article>
-
-    <article class="entry" id="d-solar">
-      <div class="side">
-        <div class="id"><span class="mono dim">CEED Design Day</span></div>
-        <h3>Solar Automation Module</h3>
-        <p class="sum">A sun-tracking solar panel that also shades light-sensitive crops. I led the team and designed the servo-driven tracking mechanism.</p>
-        <dl class="meta"><dt>Role</dt><dd>Team lead, tracking mechanism, tracking code</dd><dt>Tools</dt><dd>SolidWorks, Onshape</dd><dt>Cost</dt><dd>$71 of a $100 budget</dd></dl>
-        <a class="xlink" href="#p-solar">See the tracking code</a>
-      </div>
-      <div class="body">
-        <div class="txt"><p>The body was designed collaboratively in SolidWorks and Onshape as part of a multidisciplinary team. I hand-wired its control circuit.</p></div>
-        <div class="figs two">
-          <figure class="fig"><div class="frame"><img src="assets/sam-cad.webp" alt="CAD assembly of the Solar Automation Module" loading="lazy" decoding="async"></div><figcaption>CAD assembly</figcaption></figure>
-          <figure class="fig"><div class="frame"><img src="assets/sam-prototype.webp" alt="The working Solar Automation Module prototype" loading="lazy" decoding="async"></div><figcaption>Working prototype</figcaption></figure>
-        </div>
-      </div>
-    </article>
-  </div>
-</section>
-
-<div class="w"><div class="dots" data-dots="32x4" aria-hidden="true"></div></div>
-
-<!-- ================= 02 SIMULATION ================= -->
-<section class="chapter" id="simulation" aria-labelledby="h-sim">
-  <div class="spread">
-    <div class="plate paper"><img class="contain" style="--k:8" src="assets/bulkhead-avionics-fea-large.webp" alt="" loading="lazy" decoding="async"><h2 id="h-sim" data-split style="--k:8">Simulation</h2><p class="cap mono">Stress in the Perigee-gee avionics bulkhead</p></div>
-    <div class="copy">
-      <p class="intro">FEA on the parts in the Design section, a supersonic CFD study of the nosecone, and the RasAero II flight prediction I used to set the CFD conditions. For each FEA study I checked whether the peak stress had converged before trusting it.</p>
-      <ol class="toc">
-        <li><a href="#s-motor"><span>Motor bulkhead FEA</span><span>SolidWorks</span></a></li>
-        <li><a href="#s-avionics"><span>Avionics bulkhead FEA</span><span>SolidWorks</span></a></li>
-        <li><a href="#s-thrust"><span>Thrust plate FEA</span><span>SolidWorks</span></a></li>
-        <li><a href="#s-cfd"><span>Nosecone CFD</span><span>ANSYS Fluent</span></a></li>
-        <li><a href="#s-rasaero"><span>Flight prediction</span><span>RasAero II</span></a></li>
-        <li><a href="#s-keycap"><span>Keycap FEA</span><span>KeyCurve</span></a></li>
-      </ol>
-    </div>
-  </div>
-
-  <div class="w">
-    <article class="entry" id="s-motor">
-      <div class="side">
-        <div class="id"><span class="mono dim">SolidWorks Simulation</span></div>
-        <h3>Motor bulkhead FEA and convergence</h3>
-        <p class="sum">I checked it under a combined 6.62&nbsp;kN load, then ran a p-adaptive study to see whether the peak stress had converged.</p>
-        <a class="xlink" href="#d-motor">See the design</a>
-      </div>
-      <div class="body">
-        <div class="txt">
-          <p>I loaded it with the eyebolt preload and the deployment pressure acting through the washer, fixed along the epoxied sidewalls and at the launch lug bolts. The lowest safety factor, 2.13, sat on the bottom edge of the bulkhead.</p>
-          <p>To check it, I ran a <strong>p-adaptive convergence study</strong>: the elements stay the same while their polynomial order rises each loop, stopping once total strain energy changes by less than 1%. <strong>Displacement converged</strong>, holding at 1.00 normalized on every loop. <strong>Peak stress did not</strong>: it dropped to 0.38, then climbed to 0.49 and 0.60, still rising about 20% per loop.</p>
-          <p>Converged displacement with a peak that keeps moving is the sign of a <strong>stress singularity</strong> at a sharp edge, so the 2.13 depends on the mesh. The fix is a small fillet there, or reading the stress a short distance from the edge.</p>
-        </div>
-        <div class="figs two">
-          <figure class="fig"><div class="frame"><img src="assets/bulkhead-fea-motor.webp" alt="Von Mises stress on the motor bulkhead" loading="lazy" decoding="async"></div><figcaption>Motor bulkhead stress</figcaption></figure>
-          <figure class="fig"><div class="frame"><img src="assets/bulkhead-convergence.png" alt="p-adaptive convergence over four loops: displacement stays at 1.0 normalized while peak stress drops to 0.38 then rises to 0.49 and 0.60" loading="lazy" decoding="async"></div><figcaption>Displacement (red) settles; peak stress (blue) keeps rising</figcaption></figure>
-        </div>
-      </div>
-    </article>
-
-    <article class="entry" id="s-avionics">
-      <div class="side">
-        <div class="id"><span class="mono dim">SolidWorks Simulation</span></div>
-        <h3>Avionics bulkhead FEA</h3>
-        <p class="sum">The redesigned avionics bulkhead under its deployment load case.</p>
-        <a class="xlink" href="#d-avionics">See the design</a>
-      </div>
-      <div class="body">
-        <div class="txt"><p>Like the motor bulkhead, it was fixed along its epoxied sidewalls and at the launch lug bolts, then checked under its deployment load case.</p></div>
-        <div class="figs two">
-          <figure class="fig"><div class="frame"><img src="assets/bulkhead-avionics-fea.webp" alt="Avionics bulkhead FEA" loading="lazy" decoding="async"></div><figcaption>Avionics bulkhead stress</figcaption></figure>
-          <figure class="fig"><div class="frame"><img src="assets/bulkhead-avionics-loads.webp" alt="Avionics bulkhead deployment load case" loading="lazy" decoding="async"></div><figcaption>Deployment load case</figcaption></figure>
-        </div>
-      </div>
-    </article>
-
-    <article class="entry" id="s-thrust">
-      <div class="side">
-        <div class="id"><span class="mono dim">SolidWorks Simulation</span></div>
-        <h3>Thrust plate FEA</h3>
-        <p class="sum">The plate under the motor's 2,915&nbsp;N peak thrust, with a p-adaptive convergence study.</p>
-        <a class="xlink" href="#d-thrust">See the design</a>
-      </div>
-      <div class="body">
-        <div class="txt">
-          <p>I loaded the plate with the motor's peak thrust on the inner lip where the motor bears, and fixed it where it seats against the airframe. The highest stress, 19.6&nbsp;MPa, sits on the sharp inner edge of that lip, well under the 248&nbsp;MPa yield of 6061-T6, and the rest of the plate barely sees any load.</p>
-          <p>A p-adaptive study showed displacement converging within a few loops while the peak stress kept climbing with every refinement: a singularity at the sharp corner. The next step is a small fillet there and a re-run, so the peak settles to a value I can design against.</p>
-        </div>
-        <div class="figs three">
-          <figure class="fig"><div class="frame"><img src="assets/ante-thrust-fea-top.webp" alt="Von Mises stress on the thrust plate, top view: peak 19.6 MPa on the inner edge" loading="lazy" decoding="async"></div><figcaption>Von Mises, top</figcaption></figure>
-          <figure class="fig"><div class="frame"><img src="assets/ante-thrust-fea-bottom.webp" alt="Underside of the thrust plate with the motor load on the inner lip and fixtures" loading="lazy" decoding="async"></div><figcaption>Underside, loads and fixtures</figcaption></figure>
-          <figure class="fig"><div class="frame"><img src="assets/ante-thrust-convergence.webp" alt="p-adaptive convergence: displacement flattens while peak stress keeps rising" loading="lazy" decoding="async"></div><figcaption>Displacement converges, peak doesn't</figcaption></figure>
-        </div>
-      </div>
-    </article>
-
-    <article class="entry" id="s-cfd">
-      <div class="side">
-        <div class="id"><span class="mono dim">ANSYS Fluent</span></div>
-        <h3>Supersonic nosecone CFD</h3>
-        <p class="sum">The 6&nbsp;in Von Kármán nosecone at Mach 1.46, the rocket's fastest point, 6.7&nbsp;s after launch and 1,759&nbsp;m up.</p>
-        <dl class="meta"><dt>Rocket</dt><dd>Ante Incendium</dd><dt>Model</dt><dd>2D axisymmetric, density-based implicit, k-ω SST</dd></dl>
-      </div>
-      <div class="body">
-        <div class="txt">
-          <p>The flight conditions come from my RasAero trajectory, with the standard atmosphere at that altitude for the freestream: 79.7&nbsp;kPa and 285&nbsp;K. Max dynamic pressure arrives only 0.1&nbsp;s earlier at almost the same conditions, so this one case covers both.</p>
-          <p>The drag coefficient settles at about <strong>0.070</strong> within 100 iterations and stays flat. That's the nose alone; RasAero's 0.47 at the same point is for the whole rocket with fins and base drag, so the two aren't directly comparable. The domain runs about 11 nose lengths long and 10 diameters tall, with cells growing from 4.3&nbsp;mm at the nose to about 430&nbsp;mm in the far field.</p>
-        </div>
-        <figure class="fig"><div class="frame auto"><img src="assets/ante-mach-zoom.webp" alt="Mach number contour zoomed on the nosecone: an oblique shock leaves the tip" loading="lazy" decoding="async"></div><figcaption>Mach number: the shock leaves the tip, and flow slows most right at the tip</figcaption></figure>
-        <div class="figs two">
-          <figure class="fig"><div class="frame auto"><img src="assets/ante-cd.webp" alt="Drag coefficient against iteration, settling at about 0.070" loading="lazy" decoding="async"></div><figcaption>Drag coefficient over 1,000 iterations</figcaption></figure>
-          <figure class="fig"><div class="frame auto"><img src="assets/ante-residuals.webp" alt="Scaled residuals over 1,000 iterations" loading="lazy" decoding="async"></div><figcaption>Scaled residuals</figcaption></figure>
-        </div>
-      </div>
-    </article>
-
-    <article class="entry" id="s-rasaero">
-      <div class="side">
-        <div class="id"><span class="mono dim">RasAero II</span></div>
-        <h3>Flight prediction</h3>
-        <p class="sum">I modelled the full rocket to predict its flight. It reaches 22,016&nbsp;ft at 35.2&nbsp;s and a top speed of Mach 1.46, with a stability margin of 2.53 calibers at liftoff.</p>
-        <dl class="meta"><dt>Rocket</dt><dd>Ante Incendium: 6.17 in airframe, boat tail, four fins</dd><dt>Motor</dt><dd>Cesaroni N2540</dd></dl>
-      </div>
-      <div class="body">
-        <figure class="fig"><div class="frame auto"><img src="assets/ante-trajectory.webp" alt="RasAero prediction: altitude rises to 22,016 ft at 35.2 s; Mach number peaks at 1.46 at 6.7 s, just before motor burnout" loading="lazy" decoding="async"></div><figcaption>Predicted flight from my RasAero II export. The orange band is the motor burn.</figcaption></figure>
-      </div>
-    </article>
-
-    <article class="entry" id="s-keycap">
-      <div class="side">
-        <div class="id"><span class="mono dim">KeyCurve · SolidWorks</span></div>
-        <h3>Keycap static and thermal FEA</h3>
-        <p class="sum">The chosen keycap and the case, under a keypress and under heat from the electronics.</p>
-      </div>
-      <div class="body">
-        <div class="txt"><p>A static study of the keycap under a 1&nbsp;N keypress peaked at 0.18&nbsp;MPa, against PLA's 45&nbsp;MPa yield. A thermal study of the keycap and case, with the electronics warming them to 35&nbsp;°C, showed both stay well under PLA's 57&nbsp;°C heat-deflection temperature. We also heat-tested four printed keycap shapes for 15 minutes at 100&nbsp;°C before choosing one.</p></div>
-        <figure class="fig"><div class="frame auto"><img src="assets/kc-fea.webp" alt="Von Mises stress on the keycap under a 1 N press: peak 0.182 MPa" loading="lazy" decoding="async"></div><figcaption>Keycap stress under a 1 N press</figcaption></figure>
-      </div>
-    </article>
-  </div>
-</section>
-
-<div class="w"><div class="dots" data-dots="32x4" aria-hidden="true"></div></div>
-
-<!-- ================= 03 PROGRAMMING ================= -->
-<section class="chapter" id="programming" aria-labelledby="h-prog">
-  <div class="spread">
-    <div class="plate"><h2 id="h-prog" data-split style="--k:7.4">Programming</h2><p class="cap mono">C, C++, Python, Arduino</p></div>
-    <div class="copy">
-      <p class="intro">Two programs I wrote in C, the Arduino code that runs the solar tracker, and KeyCurve's wiring. Each code window opens on the main function, and you can switch to the full file.</p>
-      <ol class="toc">
-        <li><a href="#p-sir"><span>Epidemiology model</span><span>C</span></a></li>
-        <li><a href="#p-analyzer"><span>Log file analyzer</span><span>C</span></a></li>
-        <li><a href="#p-solar"><span>Sun-tracking code</span><span>Arduino</span></a></li>
-        <li><a href="#p-keycurve"><span>Keyboard wiring</span><span>KeyCurve</span></a></li>
-      </ol>
-    </div>
-  </div>
-
-  <div class="w">
-    <article class="entry" id="p-sir">
-      <div class="side">
-        <div class="id"><span class="mono dim">C · Semester project</span></div>
-        <h3>Epidemiology model</h3>
-        <p class="sum">Simulates virus spread with the SIR model and finds the least social distancing that keeps hospitals under capacity, within 1% error.</p>
-        <a class="gh" href="https://github.com/kevinghezelji/Projects" target="_blank" rel="noopener">GitHub ↗</a>
-      </div>
-      <div class="body">
-        <div class="txt">
-          <p><strong>Mode 1</strong> solves the SIR equations day by day with Euler's method. <strong>Mode 2</strong> finds the day hospital demand passes 2,500 beds. <strong>Mode 3</strong> bisection-searches the transmission rate β for the largest value hospitals can handle.</p>
-          <p>With γ = 0.10 and θ = 1%, no distancing (β = 0.30) peaks at about 312,000 sick on day 50 and runs out of beds on day 44. Mode 3 found <strong>β = 0.254</strong>: the peak moves to day 61 and needs 2,472 beds, just under capacity.</p>
-        </div>
-        <figure class="fig"><div class="frame auto"><img src="assets/sir-curves.webp" alt="Left: susceptible, infected and recovered counts over 200 days. Right: hospital demand for beta 0.30 peaks above the 2,500-bed line, while beta 0.254 peaks just under it." loading="lazy" decoding="async"></div><figcaption>SIR curves and hospital demand against the 2,500-bed line</figcaption></figure>
-        <div class="cv-window">
+<div class="band"><div class="w"><div><h2 id="h-design">Design</h2><p class="intro">CAD work for uORocketry and two course projects, modelled in SolidWorks and Onshape.</p><p class="intro">You can drag the 3D models to turn them, and each rocket part links to its FEA in the Simulation section.</p></div><ol class="toc"><li><a href="#d-motor"><span>Motor bulkhead</span><span>Perigee-gee</span></a></li><li><a href="#d-avionics"><span>Avionics bulkhead</span><span>Perigee-gee</span></a></li><li><a href="#d-nose"><span>Nosecone avionics bay</span><span>Perigee-gee</span></a></li><li><a href="#d-thrust"><span>Thrust plate and boat tail</span><span>Ante Incendium</span></a></li><li><a href="#d-avbay"><span>Avionics bay structure</span><span>Ante Incendium</span></a></li><li><a href="#d-winder"><span>Filament winder</span><span>In progress</span></a></li><li><a href="#d-keycurve"><span>KeyCurve keyboard</span><span>GNG2101</span></a></li><li><a href="#d-solar"><span>Solar Automation Module</span><span>CEED</span></a></li></ol><figure class="fig"><div class="bay-box"><div class="bay" id="bay"></div></div><figcaption><span id="bay-read">Line drawing of the avionics bay structure I designed for Ante Incendium. Move across it to lift the top bulkhead off its four struts.</span></figcaption></figure></div></div>
+<div class="w">
+<article class="entry fit" id="d-motor" style="--s:4.182">
+<div class="about-it"><h3>Motor bulkhead</h3>
+<p class="sum">Designed from the ground up, then redesigned from its FEA results before it was machined.</p>
+<p class="note">Perigee-gee, 2026, 1st overall at Launch Canada 2026. Modelled in SolidWorks. Machined, and flew on Perigee-gee.</p>
+<p class="links"><a href="#s-motor">See its FEA</a></p>
+<div class="txt"><p>The outer walls run as long as the 3&nbsp;in airframe allows, to maximize bonding area with the body tube, and inner grooves cut weight while keeping strength for launch loads. Switch between the early solid version and the final grooved part above.</p></div></div>
+<div class="media row" style="--s:4.182"><figure class="fig" style="--r:1.35"><div class="v3d" data-models="motor-bulkhead,motor-bulkhead-early"><img class="poster" src="assets/bulkhead-motor-v1.webp" alt=""><canvas role="img" aria-label="Interactive 3D model of the motor bulkhead"></canvas><p class="v3d-hint"><span class="t-drag">Drag to turn, scroll to zoom</span><span class="t-tap">Tap to turn</span></p><div class="v3d-ui"><button type="button" data-act="model" data-model="motor-bulkhead-early" data-cap="Early version: a solid block, before the lightening grooves" aria-pressed="false">Early</button><button type="button" data-act="model" data-model="motor-bulkhead" data-cap="Final design, as machined" aria-pressed="true">Final</button></div></div><figcaption data-cap>Final design, as machined</figcaption></figure>
+<figure class="fig" style="--r:1.499"><div class="frame plain clear"><img src="assets/bulkhead-motor-final.webp" alt="Render of the final motor bulkhead from below, showing its grooves" loading="lazy" decoding="async"></div><figcaption>Perigee-gee motor bulkhead, final design</figcaption></figure>
+<figure class="fig" style="--r:1.333"><div class="frame plain clear"><img src="assets/bulkhead-manufactured.webp" alt="The machined motor bulkhead" loading="lazy" decoding="async"></div><figcaption>The machined part</figcaption></figure></div>
+</article>
+<article class="entry fit" id="d-avionics" style="--s:2.583">
+<div class="about-it"><h3>Avionics bulkhead</h3>
+<p class="sum">Redesigned the bulkhead that closes off the flight avionics bay and carries the eyebolt for the recovery harness.</p>
+<p class="note">Perigee-gee, 2026. Modelled in SolidWorks.</p>
+<p class="links"><a href="#s-avionics">See its FEA</a></p></div>
+<div class="media row" style="--s:2.583"><figure class="fig" style="--r:1.25"><div class="v3d" data-models="avionics-bulkhead"><img class="poster" src="assets/bulkhead-avionics-loads.webp" alt=""><canvas role="img" aria-label="Interactive 3D model of the avionics bulkhead"></canvas><p class="v3d-hint"><span class="t-drag">Drag to turn, scroll to zoom</span><span class="t-tap">Tap to turn</span></p></div><figcaption data-cap>Avionics bulkhead</figcaption></figure>
+<figure class="fig" style="--r:1.333"><div class="frame crop" style="--op:50% 62%"><img src="assets/avionics-bulkhead.webp" alt="The machined avionics bulkhead on the avionics bay, with its eyebolt, two brass charge wells and threaded rods" loading="lazy" decoding="async"></div><figcaption>The finished bulkhead on the flight avionics bay</figcaption></figure></div>
+</article>
+<article class="entry fit" id="d-nose" style="--s:2.92">
+<div class="about-it"><h3>Nosecone avionics bay</h3>
+<p class="sum">Made the preliminary design for a new nosecone avionics bay, so the team’s first student-designed nosecone could carry a Featherweight GPS, its antenna and a battery.</p>
+<p class="note">Perigee-gee, 2026. Modelled in SolidWorks. Preliminary design.</p>
+<div class="txt"><p>The tip base was shortened and the 1&nbsp;in threaded rod replaced with a 5&nbsp;in rod. A bulkhead at its end holds the rod bolt and a U-bolt for the parachute shock cords. Three fibreglass plates on a 3D-printed PLA exoskeleton each hold one GPS component.</p></div></div>
+<div class="media row" style="--s:2.92"><figure class="fig" style="--r:2.3"><div class="v3d" data-models="nose-redesigned,nose-original" data-axis="long"><img class="poster" src="assets/nose-gps.webp" alt=""><canvas role="img" aria-label="Interactive 3D model of the nosecone tip assembly"></canvas><p class="v3d-hint"><span class="t-drag">Drag to turn, scroll to zoom</span><span class="t-tap">Tap to turn</span></p><div class="v3d-ui"><button type="button" data-act="model" data-model="nose-original" data-cap="Original: a short rod and eyebolt hold the tip, with no room for a GPS" aria-pressed="false">Original</button><button type="button" data-act="model" data-model="nose-redesigned" data-cap="Redesigned: 5 in rod, GPS exoskeleton with fibreglass plates, and U-bolt" aria-pressed="true">Redesigned</button><button type="button" data-act="mine" aria-pressed="true">Highlight GPS bay</button></div></div><figcaption data-cap>Redesigned: 5 in rod, GPS exoskeleton with fibreglass plates, and U-bolt</figcaption></figure>
+<figure class="fig" style="--r:0.62"><div class="frame plain clear"><img src="assets/nose-gps.webp" alt="CAD render of the redesigned nosecone in section, showing the GPS housing, 5 inch rod and U-bolt" loading="lazy" decoding="async"></div><figcaption>Section render of the redesigned nosecone</figcaption></figure></div>
+</article>
+<article class="entry fit" id="d-thrust" style="--s:2.65">
+<div class="about-it"><h3>Thrust plate and boat tail</h3>
+<p class="sum">I designed the thrust plate and made major design changes to the boat tail.</p>
+<p class="note">Ante Incendium, 2026 to 2027, in design. Modelled in SolidWorks, in <span class="nb">6061-T6</span> aluminum.</p>
+<p class="links"><a href="#s-thrust">See the thrust plate FEA</a></p>
+<div class="txt"><p>The thrust plate is where the motor pushes on the rocket. The 98&nbsp;mm motor bears on its inner lip, and the plate passes that load out to the airframe. Behind it, the boat tail tapers the 6.17&nbsp;in airframe down to 4.5&nbsp;in around the motor to cut base drag.</p></div></div>
+<div class="media row" style="--s:2.65"><figure class="fig" style="--r:1.9"><div class="v3d" data-models="ante-thrust-plate,ante-boattail"><canvas role="img" aria-label="Interactive 3D model of the thrust plate and boat tail"></canvas><p class="v3d-hint"><span class="t-drag">Drag to turn, scroll to zoom</span><span class="t-tap">Tap to turn</span></p><div class="v3d-ui"><button type="button" data-act="model" data-model="ante-thrust-plate" data-cap="Thrust plate: the 98 mm motor bears on its inner lip" aria-pressed="true">Thrust plate</button><button type="button" data-act="model" data-model="ante-boattail" data-cap="Boat tail: tapers the 6.17 in airframe down to 4.5 in around the motor" aria-pressed="false">Boat tail</button></div></div><figcaption data-cap>Thrust plate: the 98 mm motor bears on its inner lip</figcaption></figure>
+<figure class="fig" style="--r:0.75"><div class="frame plain"><img src="assets/ante-boattail.webp" alt="CAD render of the base of Ante Incendium: the fins, with the boat tail tapering in at the bottom" loading="lazy" decoding="async"></div><figcaption>The boat tail, at the base of Ante Incendium</figcaption></figure></div>
+</article>
+<article class="entry fit" id="d-avbay" style="--s:2.641">
+<div class="about-it"><h3>Avionics bay structure</h3>
+<p class="sum">I designed the two bulkheads and four struts that hold the avionics bay.</p>
+<p class="note">Ante Incendium, 2026 to 2027. Modelled in SolidWorks, in <span class="nb">6061-T6</span> aluminum.</p>
+<p>The struts let the bay go into the rocket as one assembled unit. The bay’s removable panels fasten into the bulkheads, so the electronics can still be worked on once it’s installed. The top bulkhead carries the U-bolt for the recovery harness.</p></div>
+<div class="media row" style="--s:2.641"><figure class="fig" style="--r:0.741"><div class="frame fit"><img src="assets/ante-avbay.webp" alt="Render of the avionics bay: two bulkheads joined by four struts, with a U-bolt and terminal blocks on top" loading="lazy" decoding="async"></div><figcaption>Avionics bay assembly</figcaption></figure>
+<figure class="fig" style="--r:1.9"><div class="v3d" data-models="ante-av-bulkhead"><canvas role="img" aria-label="Interactive 3D model of the avionics bay bulkhead"></canvas><p class="v3d-hint"><span class="t-drag">Drag to turn, scroll to zoom</span><span class="t-tap">Tap to turn</span></p></div><figcaption data-cap>Avionics bay bulkhead</figcaption></figure></div>
+</article>
+<article class="entry fit" id="d-winder" style="--s:2.588">
+<div class="about-it"><h3>Automated filament winder</h3>
+<p class="sum">A filament winding machine so uORocketry can make consistent composite body tubes, nosecones and pressure vessels in-house.</p>
+<p class="note">In design. Planned materials are 3D-printed parts, aluminum extrusion and stepper motors.</p>
+<div class="txt"><p>The winder is still being researched and designed, and nothing has been built yet. I’m working on three of its subsystems:</p><ul><li><strong>Gear reduction</strong> drops the stepper’s speed and raises torque to turn the mandrel.</li><li><strong>Active tension controller</strong> holds fibre tension constant during a wind, so every layer is consistent.</li><li><strong>Delivery head drive</strong>, a pulley system, translates the head along the mandrel to set the wind angle.</li></ul></div>
+<div class="txt"><p>Alongside it I’m researching metal-lined composite overwrapped pressure vessels (COPVs) for a future liquid oxygen rocket, including tanks that carry structural load.</p></div></div>
+<div class="media row" style="--s:2.588"><figure class="fig" style="--r:1.294"><div class="frame plain sketch"><img src="assets/winder-sketch-1.webp" alt="Sketch of the winder rail and mandrel" loading="lazy" decoding="async"></div><figcaption>Early concept: rail and mandrel</figcaption></figure>
+<figure class="fig" style="--r:1.294"><div class="frame plain sketch"><img src="assets/winder-sketch-2.webp" alt="Sketch of the fibre delivery assembly" loading="lazy" decoding="async"></div><figcaption>Early concept: fibre delivery</figcaption></figure></div>
+</article>
+<article class="entry fit" id="d-keycurve" style="--s:2.649">
+<div class="about-it"><h3>KeyCurve one-handed keyboard</h3>
+<p class="sum">A one-handed keyboard that keeps the full QWERTY layout and builds in a trackpad. Our team built it for $74.04 against a $100 budget.</p>
+<p class="note">GNG2101, 2026. Student design team. SolidWorks and Inkscape.</p>
+<p class="links"><a href="#p-keycurve">See the wiring</a></p>
+<div class="txt"><p>All 83 keys sit on a 30° fan that follows the sweep of a left hand, at the standard 19.05&nbsp;mm key spacing so muscle memory still works. It keeps the full key set, with F-keys, arrows, Home and End, and the trackpad sits at the end of the arc.</p></div>
+<details><summary>How the case is built</summary><div><p>The switches mount in a laser-cut MDF plate on a 3D-printed PLA case, printed in sections because it’s larger than the printer bed.</p></div></details></div>
+<div class="media row" style="--s:2.649"><figure class="fig" style="--r:1.349"><div class="frame plain"><img src="assets/kc-cad.webp" alt="Exploded CAD view of KeyCurve: the top cover, the switch plate with its key cutouts, and the case with a trackpad opening" loading="lazy" decoding="async"></div><figcaption>CAD: top cover, switch plate and case</figcaption></figure>
+<figure class="fig" style="--r:1.3"><div class="frame crop" style="--op:50% 60%"><img src="assets/kc-typing.webp" alt="Someone typing on KeyCurve with one hand during a typing test" loading="lazy" decoding="async"></div><figcaption>One-handed typing test</figcaption></figure></div>
+</article>
+<article class="entry fit" id="d-solar" style="--s:2.153">
+<div class="about-it"><h3>Solar Automation Module</h3>
+<p class="sum">A sun-tracking solar panel that also shades light-sensitive crops. I led the team and designed the servo-driven tracking mechanism.</p>
+<p class="note">CEED Design Day. SolidWorks and Onshape. Cost $71 of a $100 budget. My role was team lead, tracking mechanism and tracking code.</p>
+<p class="links"><a href="#p-solar">See the tracking code</a></p>
+<div class="txt"><p>The body was designed collaboratively in SolidWorks and Onshape as part of a multidisciplinary team. I hand-wired its control circuit.</p></div></div>
+<div class="media row" style="--s:2.153"><figure class="fig" style="--r:0.745"><div class="frame plain clear"><img src="assets/sam-prototype.webp" alt="The working Solar Automation Module prototype" loading="lazy" decoding="async"></div><figcaption>Working prototype</figcaption></figure>
+<figure class="fig" style="--r:1.408"><div class="frame plain"><img src="assets/sam-cad.webp" alt="CAD assembly of the Solar Automation Module" loading="lazy" decoding="async"></div><figcaption>CAD assembly</figcaption></figure></div>
+</article></div></section><section class="chapter" id="simulation" aria-labelledby="h-sim">
+<div class="band"><div class="w"><div><h2 id="h-sim">Simulation</h2><p class="intro">FEA on the parts in the Design section, a supersonic CFD study of the nosecone, and the RasAero II flight prediction I used to set the CFD conditions.</p><p class="intro">For each FEA study I checked whether the peak stress had converged before trusting it.</p></div><ol class="toc"><li><a href="#s-motor"><span>Motor bulkhead FEA</span><span>SolidWorks</span></a></li><li><a href="#s-avionics"><span>Avionics bulkhead FEA</span><span>SolidWorks</span></a></li><li><a href="#s-thrust"><span>Thrust plate FEA</span><span>SolidWorks</span></a></li><li><a href="#s-cfd"><span>Nosecone CFD</span><span>ANSYS Fluent</span></a></li><li><a href="#s-rasaero"><span>Flight prediction</span><span>RasAero II</span></a></li><li><a href="#s-keycap"><span>Keycap FEA</span><span>KeyCurve</span></a></li></ol><figure class="fig"><div class="bay-box"><div class="bay" id="mesh"></div></div><figcaption><span id="mesh-read">Line drawing of a bulkhead as an FEA mesh, held at its rim. Move across it to press down and see the mesh bend.</span></figcaption></figure></div></div>
+<div class="w">
+<article class="entry fit" id="s-motor" style="--s:2.643">
+<div class="about-it"><h3>Motor bulkhead FEA and convergence</h3>
+<p class="sum">I checked it under a combined 6.62&nbsp;kN load, then ran a p-adaptive study to see whether the peak stress had converged.</p>
+<p class="note">Perigee-gee. SolidWorks Simulation.</p>
+<p class="links"><a href="#d-motor">See the design</a></p>
+<div class="txt"><p>I loaded it with the eyebolt preload and the deployment pressure acting through the washer, fixed along the epoxied sidewalls and at the launch lug bolts. The lowest safety factor, 2.13, sat on the bottom edge of the bulkhead.</p><p>Displacement converged, but peak stress kept rising about 20% per loop. That is the sign of a stress singularity at a sharp edge, so the 2.13 depends on the mesh. The fix is a small fillet there, or reading the stress a short distance from the edge.</p></div>
+<details><summary>How the convergence study worked</summary><div><p>The elements stay the same while their polynomial order rises each loop, stopping once total strain energy changes by less than 1%. Displacement held at 1.00 normalized on every loop. Peak stress dropped to 0.38, then climbed to 0.49 and 0.60.</p></div></details></div>
+<div class="media row" style="--s:2.643"><figure class="fig" style="--r:1.545"><div class="frame plain clear"><img src="assets/bulkhead-fea-motor.webp" alt="Von Mises stress on the motor bulkhead" loading="lazy" decoding="async"></div><figcaption>Motor bulkhead stress</figcaption></figure>
+<figure class="fig" style="--r:1.098"><div class="frame plain"><img src="assets/bulkhead-convergence.png" alt="p-adaptive convergence over four loops: displacement stays at 1.0 normalized while peak stress drops to 0.38 then rises to 0.49 and 0.60" loading="lazy" decoding="async"></div><figcaption>Displacement (red) settles; peak stress (blue) keeps rising</figcaption></figure></div>
+</article>
+<article class="entry fit" id="s-avionics" style="--s:3.323">
+<div class="about-it"><h3>Avionics bulkhead FEA</h3>
+<p class="sum">The redesigned avionics bulkhead under its deployment load case.</p>
+<p class="note">Perigee-gee. SolidWorks Simulation.</p>
+<p class="links"><a href="#d-avionics">See the design</a></p>
+<div class="txt"><p>Like the motor bulkhead, it was fixed along its epoxied sidewalls and at the launch lug bolts, then checked under its deployment load case.</p></div></div>
+<div class="media row" style="--s:3.323"><figure class="fig" style="--r:1.575"><div class="frame plain clear"><img src="assets/bulkhead-avionics-fea-large.webp" alt="Stress in the Perigee-gee avionics bulkhead" loading="lazy" decoding="async"></div><figcaption>Stress in the Perigee-gee avionics bulkhead</figcaption></figure>
+<figure class="fig" style="--r:1.748"><div class="frame plain clear"><img src="assets/bulkhead-avionics-loads.webp" alt="Avionics bulkhead deployment load case" loading="lazy" decoding="async"></div><figcaption>Deployment load case</figcaption></figure></div>
+</article>
+<article class="entry fit" id="s-thrust" style="--s:3.549">
+<div class="about-it"><h3>Thrust plate FEA</h3>
+<p class="sum">The plate under the motor’s 2,915&nbsp;N peak thrust, with a p-adaptive convergence study.</p>
+<p class="note">Ante Incendium. SolidWorks Simulation.</p>
+<p class="links"><a href="#d-thrust">See the design</a></p>
+<div class="txt"><p>I loaded the plate with the motor’s peak thrust on the inner lip where the motor bears, and fixed it where it seats against the airframe. The highest stress, 19.6&nbsp;MPa, sits on the sharp inner edge of that lip, well under the 248&nbsp;MPa yield of <span class="nb">6061-T6</span>, and the rest of the plate barely sees any load.</p><p>A p-adaptive study showed displacement converging within a few loops while the peak stress kept climbing with every refinement: a singularity at the sharp corner. The next step is a small fillet there and a re-run, so the peak settles to a value I can design against.</p></div></div>
+<div class="media row" style="--s:3.549"><figure class="fig" style="--r:1.244"><div class="frame plain"><img src="assets/ante-thrust-fea-top.webp" alt="Von Mises stress on the thrust plate, top view: peak 19.6 MPa on the inner edge" loading="lazy" decoding="async"></div><figcaption>Von Mises stress, top</figcaption></figure>
+<figure class="fig" style="--r:1.22"><div class="frame plain"><img src="assets/ante-thrust-fea-bottom.webp" alt="Underside of the thrust plate with the motor load on the inner lip and fixtures" loading="lazy" decoding="async"></div><figcaption>Underside, loads and fixtures</figcaption></figure>
+<figure class="fig" style="--r:1.085"><div class="frame plain"><img src="assets/ante-thrust-convergence.webp" alt="p-adaptive convergence: displacement flattens while peak stress keeps rising" loading="lazy" decoding="async"></div><figcaption>Displacement converges, peak doesn’t</figcaption></figure></div>
+</article>
+<article class="entry fit" id="s-cfd" style="--s:2.899">
+<div class="about-it"><h3>Supersonic nosecone CFD</h3>
+<p class="sum">The 6&nbsp;in Von Kármán nosecone at Mach 1.46, the rocket’s fastest point, 6.7&nbsp;s after launch and 1,759&nbsp;m up.</p>
+<p class="note">Ante Incendium. ANSYS Fluent, 2D axisymmetric, density-based implicit, <span class="nb">k-ω SST</span>.</p>
+<div class="txt"><p>The drag coefficient settles at about 0.070 within 100 iterations and stays flat. That’s the nose alone; RasAero’s 0.47 at the same point is for the whole rocket with fins and base drag, so the two aren’t directly comparable.</p></div>
+<details><summary>Flight conditions and mesh</summary><div><p>The flight conditions come from my RasAero trajectory, with the standard atmosphere at that altitude for the freestream: 79.7&nbsp;kPa and 285&nbsp;K. Max dynamic pressure arrives only 0.1&nbsp;s earlier at almost the same conditions, so this one case covers both.</p><p>The domain runs about 11 nose lengths long and 10 diameters tall, with cells growing from 4.3&nbsp;mm at the nose to about 430&nbsp;mm in the far field.</p></div></details></div>
+<div class="media row" style="--s:2.899"><figure class="fig" style="--r:1.579"><div class="frame plain"><img src="assets/ante-mach-zoom.webp" alt="Mach number contour zoomed on the nosecone: an oblique shock leaves the tip" loading="lazy" decoding="async"></div><figcaption>Mach number: the shock leaves the tip, and flow slows most right at the tip</figcaption></figure>
+<div class="stackp" style="--r:1.32"><figure class="fig" style="--r:3.051"><div class="frame plain"><img src="assets/ante-cd.webp" alt="Drag coefficient against iteration, settling at about 0.070" loading="lazy" decoding="async"></div><figcaption>Drag coefficient over 1,000 iterations</figcaption></figure><figure class="fig" style="--r:3.051"><div class="frame plain"><img src="assets/ante-residuals.webp" alt="Scaled residuals over 1,000 iterations" loading="lazy" decoding="async"></div><figcaption>Scaled residuals</figcaption></figure></div></div>
+</article>
+<article class="entry fit" id="s-rasaero" style="--s:2.235">
+<div class="about-it"><h3>Flight prediction</h3>
+<p class="sum">I modelled the full rocket to predict its flight. It reaches 22,016&nbsp;ft at 35.2&nbsp;s and a top speed of Mach 1.46, with a stability margin of 2.53 calibers at liftoff.</p>
+<p class="note">RasAero II. Ante Incendium: 6.17&nbsp;in airframe, boat tail, four fins, Cesaroni N2540 motor.</p></div>
+<div class="media row" style="--s:2.235"><figure class="fig" style="--r:2.235"><div class="frame plain"><img src="assets/ante-trajectory.webp" alt="RasAero prediction: altitude rises to 22,016 ft at 35.2 s; Mach number peaks at 1.46 at 6.7 s, just before motor burnout" loading="lazy" decoding="async"></div><figcaption>Predicted flight from my RasAero II export. The orange band is the motor burn.</figcaption></figure></div>
+</article>
+<article class="entry fit" id="s-keycap" style="--s:1.832">
+<div class="about-it"><h3>Keycap static and thermal FEA</h3>
+<p class="sum">The chosen keycap and the case, under a keypress and under heat from the electronics.</p>
+<p class="note">KeyCurve. SolidWorks Simulation.</p>
+<div class="txt"><p>A static study of the keycap under a 1&nbsp;N keypress peaked at 0.18&nbsp;MPa, against PLA’s 45&nbsp;MPa yield. A thermal study of the keycap and case, with the electronics warming them to 35&nbsp;°C, showed both stay well under PLA’s 57&nbsp;°C heat-deflection temperature.</p><p>We also heat-tested four printed keycap shapes for 15 minutes at 100&nbsp;°C before choosing one.</p></div></div>
+<div class="media row" style="--s:1.832"><figure class="fig" style="--r:1.832"><div class="frame plain"><img src="assets/kc-fea.webp" alt="Von Mises stress on the keycap under a 1 N press: peak 0.182 MPa" loading="lazy" decoding="async"></div><figcaption>Keycap stress under a 1 N press</figcaption></figure></div>
+</article></div></section><section class="chapter" id="programming" aria-labelledby="h-prog">
+<div class="band"><div class="w"><div><h2 id="h-prog">Programming</h2><p class="intro">Two programs I wrote in C, the Arduino code that runs the solar tracker, and KeyCurve’s wiring.</p><p class="intro">Each code window opens on the main function, and you can switch to the full file. I work in C, C++, Python and Arduino.</p></div><ol class="toc"><li><a href="#p-sir"><span>Epidemiology model</span><span>C</span></a></li><li><a href="#p-analyzer"><span>Log file analyzer</span><span>C</span></a></li><li><a href="#p-solar"><span>Sun-tracking code</span><span>Arduino</span></a></li><li><a href="#p-keycurve"><span>Keyboard wiring</span><span>KeyCurve</span></a></li></ol><figure class="fig"><div class="bay-box"><div class="bay" id="sun"></div></div><figcaption><span id="sun-read">Simplified line drawing of the solar tracker. Move across it to carry the sun along its path, and the panel turns to face it.</span></figcaption></figure></div></div>
+<div class="w">
+<article class="entry" id="p-sir">
+<div class="about-it"><h3>Epidemiology model</h3>
+<p class="sum">Simulates virus spread with the SIR model and finds the least social distancing that keeps hospitals under capacity, within 1% error.</p>
+<p class="note">Written in C for a semester project.</p>
+<p class="links"><a href="https://github.com/kevinghezelji/Projects" target=_blank rel=noopener>View on GitHub</a></p>
+<div class="txt"><p>With γ = 0.10 and θ = 1%, no distancing (β = 0.30) peaks at about 312,000 sick on day 50 and runs out of beds on day 44. Mode 3 found β = 0.254: the peak moves to day 61 and needs 2,472 beds, just under capacity.</p></div>
+<details><summary>What the three modes do</summary><div><p>Mode 1 solves the SIR equations day by day with Euler’s method. Mode 2 finds the day hospital demand passes 2,500 beds. Mode 3 bisection-searches the transmission rate β for the largest value hospitals can handle.</p></div></details></div>
+<div class="media code"><figure class="fig" style="--r:2.278"><div class="frame plain"><img src="assets/sir-curves.webp" alt="Left: susceptible, infected and recovered counts over 200 days. Right: hospital demand for beta 0.30 peaks above the 2,500-bed line, while beta 0.254 peaks just under it." loading="lazy" decoding="async"></div><figcaption>SIR curves and hospital demand against the 2,500-bed line</figcaption></figure>
+<div class="cv-window">
   <div class="cv-bar"><span class="cv-file">sir_model.c</span>
     <div class="cv-actions"><div class="cv-seg" role="group" aria-label="Code view">
       <button type="button" id="cv-sir-key" data-show="key" aria-pressed="true">findTrueBeta()</button>
-      <button type="button" id="cv-sir-full" data-show="full" aria-pressed="false">Full file · 249 lines</button></div>
+      <button type="button" id="cv-sir-full" data-show="full" aria-pressed="false">Full file, 249 lines</button></div>
       <button type="button" class="cv-copy" id="cv-sir-copy">Copy</button></div></div>
   <div class="cv-body" data-view="key"><pre class="cv-nums" aria-hidden="true">163
 164
@@ -1242,34 +991,27 @@ int main() {
     }
     return 0;
 }</code></pre></div>
-</div>
-      </div>
-    </article>
-
-    <article class="entry" id="p-analyzer">
-      <div class="side">
-        <div class="id"><span class="mono dim">C</span></div>
-        <h3>Log file analyzer</h3>
-        <p class="sum">Built to make sense of a Minecraft modpack's huge error logs: it counts every word and ranks the errors that come up most.</p>
-        <a class="gh" href="https://github.com/kevinghezelji/Projects" target="_blank" rel="noopener">GitHub ↗</a>
-      </div>
-      <div class="body">
-        <div class="txt">
-          <p>Each line is stripped of special characters, lowercased and tokenized with pointer arithmetic. Every word is counted, the table is bubble-sorted by frequency, and the result goes to the terminal or a text file. All the string functions are written by hand.</p>
-          <p>On a real 312-line Forge crash log, <code>error</code> ranks 21st and <code>broken</code> 35th, all from one repeated line: Forge refusing to send events to a broken mod. That points to one mod failing early.</p>
-        </div>
-        <div class="term" aria-label="Terminal output of the analyzer">
+</div></div>
+</article>
+<article class="entry" id="p-analyzer">
+<div class="about-it"><h3>Log file analyzer</h3>
+<p class="sum">Built to make sense of a Minecraft modpack’s huge error logs: it counts every word and ranks the errors that come up most.</p>
+<p class="note">Written in C.</p>
+<p class="links"><a href="https://github.com/kevinghezelji/Projects" target=_blank rel=noopener>View on GitHub</a></p>
+<div class="txt"><p>On a real 312-line Forge crash log, <code>error</code> ranks 21st and <code>broken</code> 35th, all from one repeated line: Forge refusing to send events to a broken mod. That points to one mod failing early.</p></div>
+<details><summary>How it works</summary><div><p>Each line is stripped of special characters, lowercased and tokenized with pointer arithmetic. Every word is counted, the table is bubble-sorted by frequency, and the result goes to the terminal or a text file. All the string functions are written by hand.</p></div></details></div>
+<div class="media code pair"><div class="term" aria-label="Terminal output of the analyzer">
 <pre>$ ./analyzer
 Please enter filename: latest.log
 (1) Display in Terminal  (2) Export File
 Choice: 1</pre>
           <table><thead><tr><th>#</th><th>WORD</th><th>COUNT</th></tr></thead><tbody><tr><td>1</td><td>19</td><td>208</td></tr><tr><td>2</td><td>java</td><td>180</td></tr><tr><td>3</td><td>at</td><td>165</td></tr><tr><td>4</td><td>1</td><td>129</td></tr><tr><td>5</td><td>to</td><td>119</td></tr><tr class="gap"><td colspan="3">⋮</td></tr><tr class="hit"><td>21</td><td>error</td><td>70</td></tr><tr class="hit"><td>35</td><td>broken</td><td>49</td></tr></tbody></table>
         </div>
-        <div class="cv-window">
+<div class="cv-window">
   <div class="cv-bar"><span class="cv-file">FileAnalyzer.c</span>
     <div class="cv-actions"><div class="cv-seg" role="group" aria-label="Code view">
       <button type="button" id="cv-analyzer-key" data-show="key" aria-pressed="true">stringTokenizer()</button>
-      <button type="button" id="cv-analyzer-full" data-show="full" aria-pressed="false">Full file · 192 lines</button></div>
+      <button type="button" id="cv-analyzer-full" data-show="full" aria-pressed="false">Full file, 192 lines</button></div>
       <button type="button" class="cv-copy" id="cv-analyzer-copy">Copy</button></div></div>
   <div class="cv-body" data-view="key"><pre class="cv-nums" aria-hidden="true">74
 75
@@ -1705,24 +1447,19 @@ int main()
     }
     return 0;
 }</code></pre></div>
-</div>
-      </div>
-    </article>
-
-    <article class="entry" id="p-solar">
-      <div class="side">
-        <div class="id"><span class="mono dim">Arduino</span></div>
-        <h3>Sun-tracking code</h3>
-        <p class="sum">Tracks the sun without a light sensor, all year round.</p>
-        <a class="xlink" href="#d-solar">See the build</a>
-      </div>
-      <div class="body">
-        <div class="txt"><p>The Arduino computes the sun's position from Ottawa's latitude, weekly solar declination, and sunrise and sunset tables, and accounts for daylight saving time. Servos move the panel in increments.</p></div>
-        <div class="cv-window">
+</div></div>
+</article>
+<article class="entry" id="p-solar">
+<div class="about-it"><h3>Sun-tracking code</h3>
+<p class="sum">Tracks the sun without a light sensor, all year round.</p>
+<p class="note">Written for Arduino.</p>
+<p class="links"><a href="#d-solar">See the build</a></p>
+<div class="txt"><p>The Arduino computes the sun’s position from Ottawa’s latitude, weekly solar declination, and sunrise and sunset tables, and accounts for daylight saving time. Servos move the panel in increments.</p></div></div>
+<div class="media code"><div class="cv-window">
   <div class="cv-bar"><span class="cv-file">S.A.M.prototypeCode.ino</span>
     <div class="cv-actions"><div class="cv-seg" role="group" aria-label="Code view">
       <button type="button" id="cv-sam-key" data-show="key" aria-pressed="true">calculateAndSetElevation()</button>
-      <button type="button" id="cv-sam-full" data-show="full" aria-pressed="false">Full file · 216 lines</button></div>
+      <button type="button" id="cv-sam-full" data-show="full" aria-pressed="false">Full file, 216 lines</button></div>
       <button type="button" class="cv-copy" id="cv-sam-copy">Copy</button></div></div>
   <div class="cv-body" data-view="key"><pre class="cv-nums" aria-hidden="true">117
 118
@@ -2232,136 +1969,60 @@ void loop()
         }
     }
 }</code></pre></div>
+</div></div>
+</article>
+<article class="entry fit" id="p-keycurve" style="--s:1.703">
+<div class="about-it"><h3>Keyboard wiring</h3>
+<p class="sum">I assisted with KeyCurve’s electronics, a hand-wired 83-key matrix. It runs on QMK, an existing open-source keyboard firmware that we used.</p>
+<p class="note">KeyCurve. Raspberry Pi Pico W.</p>
+<p class="links"><a href="#d-keycurve">See the design</a></p>
+<div class="txt"><p>The plan was a custom PCB, but that order was returned in shipping. So all 83 switches were hand-wired into a 6&nbsp;×&nbsp;16 row-and-column matrix, with a 1N4148 diode on every key so several keys can be pressed at once without ghosting.</p><p>The matrix runs on 22&nbsp;AWG wire to a Raspberry Pi Pico W. The trackpad mounts upside down to fit the case, so its axes are flipped back in software.</p></div></div>
+<div class="media row" style="--s:1.703"><figure class="fig" style="--r:1.703"><div class="frame plain"><img src="assets/kc-wiring.webp" alt="Underside of KeyCurve: hand-wired switch matrix with diodes, running to a Raspberry Pi Pico W" loading="lazy" decoding="async"></div><figcaption>The hand-wired matrix, running to the Pico W</figcaption></figure></div>
+</article></div></section><section class="chapter" id="competitions" aria-labelledby="h-comp">
+<div class="band"><div class="w"><div><h2 id="h-comp">Competitions</h2><p class="intro">Launch Canada 2026 with uORocketry, and the uOttawa and CEED design days where our course projects were shown.</p></div><ol class="toc"><li><a href="#c-launch"><span>Launch Canada 2026</span><span>Perigee-gee</span></a></li><li><a href="#c-designday"><span>uOttawa Design Day</span><span>KeyCurve</span></a></li><li><a href="#c-ceed"><span>CEED Design Day</span><span>Solar module</span></a></li></ol><figure class="fig"><div class="bay-box"><div class="bay" id="rail"></div></div><figcaption><span id="rail-read">Line drawing of a rocket on its launch rail. Move up it to send the rocket up the rail.</span></figcaption></figure></div></div>
+
+<article class="launch w" id="c-launch">
+  <div class="launch-head" id="c-perigee">
+    <div><h3>Launch Canada 2026</h3><p class="links"><a href="#d-motor">See the parts</a></p></div>
+    <p class="sum">Perigee-gee won the Grand Launch trophy for 1st overall, and 1st in the Restricted category, out of 30+ teams.</p>
+    <p class="note">Perigee-gee reached Mach 2.3 and 34,801&nbsp;ft. I designed its motor bulkhead, redesigned its avionics bulkhead and made the preliminary design for its nosecone avionics bay.</p>
+  </div>
+  <div class="mosaic">
+    <figure class="fig lead"><div class="frame"><img src="assets/launch-canada-win.webp" alt="Kevin hoisting the Grand Launch trophy, surrounded by the cheering uORocketry team" loading="lazy" decoding="async"></div><figcaption>Me hoisting the Grand Launch trophy with uORocketry</figcaption></figure>
+    <figure class="fig team"><div class="frame"><img src="assets/perigee-team.webp" alt="The uORocketry team holding the finished Perigee-gee rocket at the launch site" loading="lazy" decoding="async"></div><figcaption>The team with Perigee-gee at Launch Canada 2026</figcaption></figure>
+    <figure class="fig rail"><div class="frame"><img src="assets/perigee-pad.webp" alt="Perigee-gee on the launch rail at Launch Canada 2026" loading="lazy" decoding="async"></div><figcaption>On the rail</figcaption></figure>
+    <figure class="fig lift"><div class="vid"><video id="launch-vid" src="assets/perigee-launch.mp4" poster="assets/perigee-launch-poster.webp" muted loop playsinline controls preload="metadata" aria-label="Drone video of Perigee-gee lifting off"></video></div><figcaption>Liftoff, filmed by drone</figcaption></figure>
+  </div>
+</article>
+<div class="duo w">
+  <article id="c-designday">
+    <figure class="fig"><div class="frame"><img src="assets/kc-booth.webp" alt="KeyCurve at uOttawa Design Day: the keyboard with its trackpad, a typing test on the laptop, and the team poster" loading="lazy" decoding="async"></div><figcaption>Our booth: the keyboard, a typing test and the poster</figcaption></figure>
+    <div class="about-it"><h3>KeyCurve at Design Day</h3><p class="sum">We demonstrated the working keyboard with a live one-handed typing test.</p><p class="note">uOttawa Design Day. Before choosing a keycap shape, five people rated four printed options one-handed; the rounded concave cap scored a median 10/10 and went on the final build.</p><p class="links"><a href="#d-keycurve">See the design</a></p></div>
+  </article>
+  <article id="c-ceed">
+    <figure class="fig"><div class="frame stage clear"><img src="assets/sam-prototype.webp" alt="The working Solar Automation Module prototype" loading="lazy" decoding="async"></div><figcaption>The prototype we presented</figcaption></figure>
+    <div class="about-it"><h3>Solar Automation Module</h3><p class="sum">I led the team that built and presented a working sun tracker for $71 of a $100 budget.</p><p class="note">CEED Design Day.</p><p class="links"><a href="#d-solar">See the build</a></p></div>
+  </article>
 </div>
-      </div>
-    </article>
-
-    <article class="entry" id="p-keycurve">
-      <div class="side">
-        <div class="id"><span class="mono dim">KeyCurve · Raspberry Pi Pico W</span></div>
-        <h3>Keyboard wiring</h3>
-        <p class="sum">I assisted with KeyCurve's electronics, a hand-wired 83-key matrix. It runs on QMK, an existing open-source keyboard firmware that we used.</p>
-        <a class="xlink" href="#d-keycurve">See the design</a>
-      </div>
-      <div class="body">
-        <div class="txt"><p>The plan was a custom PCB, but that order was returned in shipping. So all 83 switches were <strong>hand-wired</strong> into a 6&nbsp;×&nbsp;16 row-and-column matrix, with a 1N4148 diode on every key so several keys can be pressed at once without ghosting. The matrix runs on 22&nbsp;AWG wire to a Raspberry Pi Pico W. The trackpad mounts upside down to fit the case, so its axes are flipped back in software.</p></div>
-        <figure class="fig"><div class="frame photo tall" style="max-width:560px"><img src="assets/kc-wiring.webp" alt="Underside of KeyCurve: hand-wired switch matrix with diodes, running to a Raspberry Pi Pico W" loading="lazy" decoding="async"></div><figcaption>The hand-wired matrix, running to the Pico W</figcaption></figure>
-      </div>
-    </article>
-  </div>
-</section>
-
-<div class="w"><div class="dots" data-dots="32x4" aria-hidden="true"></div></div>
-
-<!-- ================= 04 COMPETITIONS ================= -->
-<section class="chapter" id="competitions" aria-labelledby="h-comp">
-  <div class="spread">
-    <div class="plate"><img src="assets/launch-canada-win.webp" alt="" loading="lazy" decoding="async"><h2 id="h-comp" data-split style="--k:6.6">Competitions</h2><p class="cap mono">uORocketry with the Grand Launch trophy</p></div>
-    <div class="copy">
-      <p class="intro">Launch Canada 2026 with uORocketry, and the uOttawa and CEED design days where our course projects were shown.</p>
-      <ol class="toc">
-        <li><a href="#c-launch"><span>Launch Canada 2026</span><span>Perigee-gee</span></a></li>
-        <li><a href="#c-designday"><span>uOttawa Design Day</span><span>KeyCurve</span></a></li>
-        <li><a href="#c-ceed"><span>CEED Design Day</span><span>Solar module</span></a></li>
-      </ol>
-    </div>
-  </div>
-
-  <div class="w">
-    <article id="c-launch" style="padding-top:clamp(40px,5vw,80px)">
-      <div class="bleed"><img src="assets/perigee-team.webp" alt="The uORocketry team holding the finished Perigee-gee rocket at the launch site" loading="lazy" decoding="async"><div class="over"><h3>Launch<br>Canada 2026</h3><p class="mono">Perigee-gee won the Grand Launch trophy for 1st overall, and 1st in the Restricted category, out of 30+ teams.</p></div></div>
-      <div class="entry" style="border-bottom:0">
-        <div class="side">
-          <div class="id"><span class="mono dim">Launch Canada 2026</span></div>
-          <h3>Perigee-gee</h3>
-          <p class="sum">Perigee-gee reached Mach 2.3 and 34,801&nbsp;ft. I designed its motor bulkhead, redesigned its avionics bulkhead and made the preliminary design for its nosecone avionics bay.</p>
-          <a class="xlink" href="#d-motor">See the parts</a>
-        </div>
-        <div class="body">
-          <div class="figs two">
-            <figure class="fig"><div class="vid"><video id="launch-vid" src="assets/perigee-launch.mp4" poster="assets/perigee-launch-poster.webp" muted loop playsinline controls preload="metadata" aria-label="Drone video of Perigee-gee lifting off"></video></div><figcaption>Liftoff, filmed by drone</figcaption></figure>
-            <figure class="fig"><div class="frame photo"><img src="assets/perigee-pad.webp" alt="Perigee-gee on the launch rail at Launch Canada 2026" loading="lazy" decoding="async"></div><figcaption>On the rail</figcaption></figure>
-          </div>
-        </div>
-      </div>
-    </article>
-
-    <article class="entry" id="c-designday">
-      <div class="side">
-        <div class="id"><span class="mono dim">uOttawa Design Day</span></div>
-        <h3>KeyCurve at Design Day</h3>
-        <p class="sum">We demonstrated the working keyboard with a live one-handed typing test.</p>
-        <a class="xlink" href="#d-keycurve">See the design</a>
-      </div>
-      <div class="body">
-        <figure class="fig"><div class="frame photo auto"><img src="assets/kc-booth.webp" alt="KeyCurve at uOttawa Design Day: the keyboard with its trackpad, a typing test on the laptop, and the team poster" loading="lazy" decoding="async"></div><figcaption>Our booth: the keyboard, a typing test and the poster</figcaption></figure>
-        <div class="txt"><p>Before choosing a keycap shape, five people rated four printed options one-handed; the rounded concave cap scored a median 10/10 and went on the final build.</p></div>
-      </div>
-    </article>
-
-    <article class="entry" id="c-ceed">
-      <div class="side">
-        <div class="id"><span class="mono dim">CEED Design Day</span></div>
-        <h3>Solar Automation Module</h3>
-        <p class="sum">I led the team that built and presented a working sun tracker for $71 of a $100 budget.</p>
-        <a class="xlink" href="#d-solar">See the build</a>
-      </div>
-      <div class="body">
-        <figure class="fig"><div class="frame" style="max-width:720px"><img src="assets/sam-prototype.webp" alt="The working Solar Automation Module prototype" loading="lazy" decoding="async"></div><figcaption>The prototype we presented</figcaption></figure>
-      </div>
-    </article>
-  </div>
-</section>
-
-<!-- ================= EXPERIENCE ================= -->
-<section class="sec w" id="experience">
-  <div class="sec-head"><h2>Experience</h2><a class="pill" href="assets/Kevin-Ghezelji-Resume.pdf" target="_blank" rel="noopener">Full résumé ↗</a></div>
-  <div class="xp"><div class="mono dim">Sep 2026 – Present</div><div><h3>Airframe Lead &amp; Chief Safety Officer · uORocketry</h3>
-    <ul><li>Lead the airframe division, coordinating its project managers and general members across design, simulation and manufacturing</li><li>Leading 20 members developing uOttawa's first student-researched composite airframe components (carbon fibre body tubes, fibreglass couplers and nosecone) by researching manufacturing methods and writing production procedures</li><li>Designed Ante Incendium's thrust plate and the bulkheads and struts that hold its avionics bay, made major design changes to its boat tail, and ran its nosecone CFD, FEA and RasAero simulations</li><li>As Chief Safety Officer, oversee safety procedures, launch-site operations and the handling of hazardous materials</li></ul></div></div>
-  <div class="xp"><div class="mono dim">Aug 2026 – Nov 2026</div><div><h3>Body Tube &amp; Internal Structures Project Manager · uORocketry</h3>
-    <ul><li>Managed about 5 or 6 people working toward the team's first student-made composite components</li><li>Researched composite manufacturing methods, including roll wrapping and vacuum infusion, and wrote the team's production procedures</li></ul></div></div>
-  <div class="xp"><div class="mono dim">Jan 2026 – Aug 2026</div><div><h3>Airframe General Member · uORocketry</h3>
-    <ul><li>Designed Perigee-gee's motor bulkhead from the ground up, redesigned its avionics bulkhead, and made the preliminary design for its nosecone avionics bay</li><li>Assisted in producing the team's first fibreglass nosecone</li><li>Perigee-gee won 1st overall and 1st in the Restricted category at Launch Canada 2026, out of over 30 teams</li></ul></div></div>
-  <div class="xp"><div class="mono dim">Sep 2025 – May 2029</div><div><h3>BASc, Mechanical Engineering · University of Ottawa</h3></div></div>
-  <div class="xp"><div class="mono dim">Certifications</div><div><h3>Certifications</h3>
-    <ul><li>Certified SolidWorks Associate (CSWA) · Credential ID C-BJ65Q2VRAC</li><li>Mill Training, CEED, University of Ottawa · Credential ID hF1Qj0j_KK99QBtL4PX0yQ</li><li>Lathe Training, CEED, University of Ottawa · Credential ID l8vYHjw42ULDJT_581PwXQ</li></ul></div></div>
-  <div class="skills" aria-label="Skills"><span>SolidWorks</span><span>SolidWorks Simulation (FEA)</span><span>GD&amp;T</span><span>Tolerance stackups</span><span>ANSYS Fluent (CFD)</span><span>RasAero II</span><span>OpenRocket</span><span>Onshape</span><span>Mill and lathe</span><span>C</span><span>C++</span><span>Python</span><span>Arduino</span><span>Raspberry Pi Pico</span></div>
-</section>
-
-<!-- ================= ABOUT ================= -->
-<section class="sec w" id="about">
-  <div class="about-grid">
-    <img src="assets/launch.webp" alt="Kevin at the launch site" loading="lazy" width="600" height="800">
-    <div>
-      <div class="sec-head" style="margin-bottom:22px"><h2>About</h2></div>
-      <p>I'm a mechanical engineering student at uOttawa and Airframe Lead at uORocketry. Most of my work is CAD and FEA on the team's rocket structures, and I lead the 20 members working on its first composite airframe parts.</p>
-      <p>Outside the shop I love driving and motorsport, medieval-themed video games, and long conversations about politics, history and philosophy.</p>
-    </div>
-  </div>
-</section>
-
-<!-- ================= CONTACT ================= -->
-<section class="sec w contact" id="contact">
-  <h2 class="big">Contact</h2>
-  <p style="margin-top:14px;font-size:clamp(20px,2vw,30px);font-weight:600"><a href="mailto:kevinghezelji@gmail.com">kevinghezelji@gmail.com</a></p>
-  <p class="lede" style="margin-top:22px">I'm looking for a Summer 2027 internship or co-op in mechanical or aerospace engineering.</p>
-  <div class="row">
-    <button type="button" class="pill" id="copy" data-email="kevinghezelji@gmail.com">Copy email</button>
-    <a class="pill" href="https://www.linkedin.com/in/kevinghezelji" target="_blank" rel="noopener">LinkedIn ↗</a>
-    <a class="pill" href="https://github.com/kevinghezelji" target="_blank" rel="noopener">GitHub ↗</a>
-    <a class="pill solid" href="assets/Kevin-Ghezelji-Resume.pdf" target="_blank" rel="noopener">Résumé ↗</a>
-  </div>
+</section><section class="sec w" id="experience"><div class="sec-head"><h2>Experience</h2><a class="btn" href="assets/Kevin-Ghezelji-Resume.pdf" target="_blank" rel="noopener">Full résumé</a></div><div class="xp"><p class="when">Sep 2026 to present</p><div><h3>Airframe Lead &amp; Chief Safety Officer, uORocketry</h3><ul><li>Lead the airframe division, coordinating its project managers and general members across design, simulation and manufacturing</li><li>Leading 20 members developing uOttawa’s first student-researched composite airframe components (carbon fibre body tubes, fibreglass couplers and nosecone) by researching manufacturing methods and writing production procedures</li><li>Designed Ante Incendium’s thrust plate and the bulkheads and struts that hold its avionics bay, made major design changes to its boat tail, and ran its nosecone CFD, FEA and RasAero simulations</li><li>As Chief Safety Officer, oversee safety procedures, launch-site operations and the handling of hazardous materials</li></ul></div></div><div class="xp"><p class="when">Aug 2026 to Nov 2026</p><div><h3>Body Tube &amp; Internal Structures Project Manager, uORocketry</h3><ul><li>Managed about 5 or 6 people working toward the team’s first student-made composite components</li><li>Researched composite manufacturing methods, including roll wrapping and vacuum infusion, and wrote the team’s production procedures</li></ul></div></div><div class="xp"><p class="when">Jan 2026 to Aug 2026</p><div><h3>Airframe General Member, uORocketry</h3><ul><li>Designed Perigee-gee’s motor bulkhead from the ground up, redesigned its avionics bulkhead, and made the preliminary design for its nosecone avionics bay</li><li>Assisted in producing the team’s first fibreglass nosecone</li><li>Perigee-gee won 1st overall and 1st in the Restricted category at Launch Canada 2026, out of over 30 teams</li></ul></div></div><div class="xp"><p class="when">Sep 2025 to May 2029</p><div><h3>BASc, Mechanical Engineering, University of Ottawa</h3></div></div><div class="xp"><h3>Certifications</h3><div><ul class="none"><li>Certified SolidWorks Associate (CSWA), credential ID C-BJ65Q2VRAC</li><li>Mill Training, CEED, University of Ottawa, credential ID hF1Qj0j_KK99QBtL4PX0yQ</li><li>Lathe Training, CEED, University of Ottawa, credential ID l8vYHjw42ULDJT_581PwXQ</li></ul></div></div><div class="xp"><h3>Skills</h3><div><ul class="none"><li>SolidWorks, Onshape, GD&amp;T, tolerance stackups</li><li>SolidWorks Simulation (FEA), ANSYS Fluent (CFD), RasAero II, OpenRocket</li><li>Mill and lathe</li><li>C, C++, Python, Arduino, Raspberry Pi Pico</li></ul></div></div></section>
+<section class="sec w" id="about"><div class="about-grid">
+<img src="assets/launch.webp" alt="Kevin at the launch site" loading="lazy" width="600" height="800">
+<div><h2>About</h2><p>I’m a mechanical engineering student at uOttawa and Airframe Lead at uORocketry. Most of my work is CAD and FEA on the team’s rocket structures, and I lead the 20 members working on its first composite airframe parts.</p><p>Outside the shop I love driving and motorsport, medieval-themed video games, and long conversations about politics, history and philosophy.</p></div>
+</div></section>
+<section class="sec w contact" id="contact"><h2>Contact</h2>
+<a class="mail" href="mailto:kevinghezelji@gmail.com">kevinghezelji@gmail.com</a>
+<p class="lede">I’m looking for a Summer 2027 internship or <span class="nb">co-op</span> in mechanical or aerospace engineering.</p>
+<div class="row"><button type="button" class="btn" id="copy" data-email="kevinghezelji@gmail.com">Copy email</button><a class="btn" href="https://www.linkedin.com/in/kevinghezelji" target="_blank" rel="noopener">LinkedIn</a><a class="btn" href="https://github.com/kevinghezelji" target="_blank" rel="noopener">GitHub</a><a class="btn solid" href="assets/Kevin-Ghezelji-Resume.pdf" target="_blank" rel="noopener">Résumé</a></div>
 </section>
 </main>
-
-
+<dialog class="zoom" id="zoom" aria-label="Enlarged picture"><img alt=""><div><span></span><button type="button" class="btn">Close</button></div></dialog>
 <script type="importmap">{"imports":{"three":"./assets/js/three/three.module.min.js","three/addons/":"./assets/js/three/addons/"}}</script>
 <script type="module" src="viewer.js"></script>
 <script src="assets/js/prism/prism.js"></script>
 <script src="assets/js/prism/prism-c.min.js"></script>
 <script src="assets/js/prism/prism-cpp.min.js"></script>
 <script>
-/* Non-animation behaviour: contrast switch, copy email, code tabs, video, binary rows. Works without anime.js. */
+/* Non-animation behaviour: contrast switch, copy email, code tabs, video. */
 {
   const root = document.documentElement, btn = document.getElementById('contrast');
   let saved = null; try { saved = localStorage.getItem('contrast'); } catch(e){}
@@ -2399,11 +2060,9 @@ void loop()
   addEventListener('load', settle);
   addEventListener('hashchange', settle);
   document.addEventListener('click', e => { if (e.target.closest('a[href^="#"]')) setTimeout(settle); });
-  // Preview helper: ?theme=paper|blueprint|hazard|redline picks a colour scheme.
-  const th = new URLSearchParams(location.search).get('theme'); if (th) root.dataset.theme = th;
 
   const cp = document.getElementById('copy');
-  cp.addEventListener('click', () => { const e = cp.dataset.email; const done = () => { cp.textContent = 'Copied ✓'; setTimeout(() => cp.textContent = 'Copy email', 1600); }; try { navigator.clipboard.writeText(e).then(done, () => location.href = 'mailto:' + e); } catch(_) { location.href = 'mailto:' + e; } });
+  cp.addEventListener('click', () => { const e = cp.dataset.email; const done = () => { cp.textContent = 'Copied'; setTimeout(() => cp.textContent = 'Copy email', 1600); }; try { navigator.clipboard.writeText(e).then(done, () => location.href = 'mailto:' + e); } catch(_) { location.href = 'mailto:' + e; } });
 
   document.querySelectorAll('.cv-window').forEach(w => {
     const segs = w.querySelectorAll('.cv-seg button');
@@ -2416,81 +2075,47 @@ void loop()
   if (lv && !matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window)
     new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? lv.play().catch(() => {}) : lv.pause()), { threshold: .5 }).observe(lv);
 
-  // Dot fields.
-  document.querySelectorAll('[data-dots]').forEach(el => {
-    let [c, r] = el.dataset.dots.split('x').map(Number);
-    if (innerWidth < 700) c = 16;
-    el.style.setProperty('--cols', c);
-    el.innerHTML = Array.from({ length: c * r }, (_, i) => '<i' + (Math.random() < .06 ? ' class="hot"' : '') + '></i>').join('');
-  });
-
   // Current chapter in the top bar.
   const links = [...document.querySelectorAll('.bar nav a')];
   const secs = links.map(a => document.querySelector(a.getAttribute('href')));
   const navIO = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) links.forEach((a, i) => a.classList.toggle('on', secs[i] === e.target)); }), { rootMargin: '-45% 0px -50% 0px' });
   secs.forEach(x => x && navIO.observe(x));
+  new IntersectionObserver(es => { if (es[0].isIntersecting) links.forEach(a => a.classList.remove('on')); }, { rootMargin: '-45% 0px -50% 0px' }).observe(document.getElementById('top'));
 }
 </script>
-<script type="module">
-/* Motion, in the spirit of animejs.com, tuned for laptops and phones:
-   - every reveal plays once, triggered by ONE IntersectionObserver (no scroll listeners per element);
-   - only transform and opacity animate, so the browser never has to re-lay-out the page;
-   - the progress bar is the only thing tied to scrolling, updated once per frame;
-   - the binary rows shimmer with a CSS sweep the graphics card handles, so the text never changes.
-   Skipped entirely for reduced motion. */
-import { animate, stagger, splitText } from './assets/js/anime.esm.min.js';
-const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-// Progress bar: one passive listener, one write per frame.
+<script>
+/* Click any picture to see it larger. */
 {
-  const bar = document.getElementById('prog'); let queued = false;
-  const upd = () => { queued = false; const h = document.documentElement.scrollHeight - innerHeight; bar.style.transform = 'scaleX(' + (h > 0 ? scrollY / h : 0) + ')'; };
-  addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(upd); } }, { passive: true });
-  upd();
-}
-
-if (!still) {
-  // Reveal-once registry: each element gets a paused animation that plays the first time it's on screen.
-  const plays = new Map();
-  const io = new IntersectionObserver(es => es.forEach(e => {
-    if (!e.isIntersecting) return;
-    (plays.get(e.target) || []).forEach(a => a.play()); plays.delete(e.target); io.unobserve(e.target);
-  }), { rootMargin: '0px 0px -8% 0px' });
-  const when = (trigger, targets, params) => {
-    if (!trigger || (targets.length !== undefined && !targets.length)) return;
-    const a = animate(targets, { ...params, autoplay: false });
-    if (!plays.has(trigger)) { plays.set(trigger, []); io.observe(trigger); }
-    plays.get(trigger).push(a);
-  };
-  const ease = 'outExpo';
-
-  // Hero plays on load.
-  animate('.hero h1 .ln span', { y: ['110%', '0%'], duration: 1200, ease, delay: stagger(120, { start: 150 }) });
-  animate('.hero figure', { opacity: [0, 1], scale: [.96, 1], duration: 1200, ease, delay: 250 });
-  animate('.hero-foot > *', { opacity: [0, 1], y: [30, 0], duration: 1000, ease, delay: stagger(120, { start: 600 }) });
-
-  const idx = document.querySelector('.idx');
-  when(idx, idx.querySelectorAll('li'), { opacity: [0, 1], x: [-60, 0], duration: 900, ease, delay: stagger(80) });
-
-  document.querySelectorAll('.spread').forEach(sp => {
-    const h = sp.querySelector('[data-split]');
-    if (h) when(sp, splitText(h, { chars: { class: 'ch' } }).chars, { y: ['-100%', '0%'], opacity: [0, 1], duration: 1000, ease, delay: stagger(40) });
-    when(sp, sp.querySelector('.copy').children, { opacity: [0, 1], y: [40, 0], duration: 900, ease, delay: stagger(90) });
+  const box = document.getElementById('zoom'), pic = box.querySelector('img'), cap = box.querySelector('span');
+  const open = f => { const i = f.querySelector('img'); pic.src = i.currentSrc || i.src; pic.alt = i.alt; cap.textContent = f.parentElement.querySelector('figcaption')?.textContent || ''; box.showModal(); };
+  document.querySelectorAll('.frame').forEach(f => {
+    f.tabIndex = 0; f.setAttribute('role', 'button'); f.setAttribute('aria-label', 'Enlarge picture: ' + f.querySelector('img').alt);
+    f.addEventListener('click', () => open(f));
+    f.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(f); } });
   });
-
-  document.querySelectorAll('.entry').forEach(en => {
-    when(en, en.querySelectorAll('.side > *'), { opacity: [0, 1], y: [24, 0], duration: 800, ease, delay: stagger(60) });
-    when(en, en.querySelectorAll('.body > *'), { opacity: [0, 1], y: [40, 0], duration: 900, ease, delay: stagger(90, { start: 120 }) });
-  });
-
-  document.querySelectorAll('.sec-head h2, .contact .big, .bleed .over').forEach(h => when(h, h, { opacity: [0, 1], y: [60, 0], duration: 1000, ease }));
-
-  document.querySelectorAll('.dots').forEach(d => {
-    const n = d.children.length, cols = +getComputedStyle(d).getPropertyValue('--cols') || 32;
-    when(d, d.children, { scale: [0, 1], opacity: [0, 1], duration: 600, ease: 'outBack', delay: stagger(14, { grid: [cols, Math.round(n / cols)], from: 'random' }) });
-  });
-
+  box.addEventListener('click', e => { if (e.target === box || e.target.closest('button')) box.close(); });
 }
 </script>
+<script src="assets/js/hairline/kernel.js"></script>
+<script>
+/* The chapter line drawings. Each one moves only while someone points at it. */
+const DRAWINGS = {
+  avbay: { id: 'bay', label: 'Line drawing of the Ante Incendium avionics bay: two bulkheads joined by four struts, with a U-bolt on top', say: { 'top bulkhead': 'Top bulkhead, which carries the U-bolt for the recovery harness', 'four struts': 'Four struts, so the bay goes into the rocket as one assembled unit', 'lower bulkhead': 'Lower bulkhead' } },
+  mesh: { id: 'mesh', label: 'Line drawing of a bulkhead as an FEA mesh, bending under a load', say: { 'near the middle': 'With the load near the middle, the plate bends the most', 'near the edge': 'Near the fixed rim, the same load bends it less' } },
+  sun: { id: 'sun', label: 'Simplified line drawing of the solar tracker, with the sun on its path', say: { morning: 'Morning: the panel tilts toward the low sun', midday: 'Midday: the panel lies almost flat', afternoon: 'Afternoon: the panel tips the other way' } },
+  rail: { id: 'rail', label: 'Line drawing of a rocket on its launch rail', say: { 'on the pad': 'On the pad', 'on the rail': 'Climbing the rail', 'clear of the pad': 'Well up the rail' } }
+};
+window.hairline = figure => {
+  const d = DRAWINGS[figure.name], stage = document.getElementById(d.id), cap = document.getElementById(d.id + '-read'), rest = cap.textContent;
+  HL.inject(document);
+  stage.setAttribute('data-hairline', figure.name); stage.setAttribute('role', 'img'); stage.setAttribute('aria-label', d.label);
+  const svg = HL.mk('svg', { viewBox: '0 0 400 320', 'aria-hidden': 'true' }, stage);
+  figure.mount({ stage, svg, read: { set textContent(v) { cap.textContent = d.say[v] || rest; } } }, figure.range[1]);
+};
+</script>
+<script src="assets/js/hairline/avbay.js"></script>
+<script src="assets/js/hairline/mesh.js"></script>
+<script src="assets/js/hairline/sun.js"></script>
+<script src="assets/js/hairline/rail.js"></script>
 </body>
 </html>

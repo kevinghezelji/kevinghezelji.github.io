@@ -1,0 +1,30 @@
+Third-party notices for kevinghezelji.com
+
+This site includes the free and open source work listed below. Each item keeps
+its own licence, and the full text is in the file named beside it.
+
+three.js r160, the 3D model viewer
+  MIT License. assets/js/three/LICENSE.txt
+  https://threejs.org
+  The RoomEnvironment lighting file that ships with three.js credits
+  https://github.com/google/model-viewer as its source.
+
+Prism, code highlighting
+  MIT License. assets/js/prism/LICENSE.txt
+  https://prismjs.com
+
+Hairline by Lucas Marques, the engine behind the chapter line drawings
+  MIT License. assets/js/hairline/LICENSE.txt
+  https://github.com/lucasmarkes/hairline
+
+Familjen Grotesk, the main typeface
+  SIL Open Font License 1.1. assets/fonts/familjen-grotesk-LICENSE.txt
+  https://github.com/Familjen-Sthlm/Familjen-Grotesk
+
+JetBrains Mono, the code typeface
+  SIL Open Font License 1.1. assets/fonts/jetbrains-mono-LICENSE.txt
+  https://github.com/JetBrains/JetBrainsMono
+
+Design guidance: unslop by Damir Sokolovsky (@heydamir), CC BY 4.0,
+https://heydamir.design/unslop, and Hallmark by Nutlope, MIT License,
+https://github.com/Nutlope/hallmark
